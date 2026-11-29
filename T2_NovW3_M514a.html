@@ -1,0 +1,3150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T2_NovW3_M514a - Measurements (4.1 - 4.8) | AMelur-LMS-26-27T2</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tone.js for gentle interactive sound feedback -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
+      min-height: 100vh;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Horizontal Scrollable Virtual Ruler with Slider & Pointer (Top of Length Levels 4.1 - 4.4) */
+    .virtual-ruler-panel {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 2px solid #94a3b8;
+      border-radius: 12px;
+      padding: 8px 10px;
+      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.06);
+    }
+    .ruler-scroll-viewport {
+      overflow-x: auto;
+      background: #fffbeb;
+      border: 1.5px solid #334155;
+      border-radius: 6px;
+      scrollbar-width: thin;
+      position: relative;
+    }
+    .ruler-strip {
+      position: relative;
+      height: 66px;
+      min-width: 1260px;
+      background: linear-gradient(180deg, #fefce8 0%, #ffffff 45%, #fef9c3 100%);
+      color: #0f172a;
+      font-family: 'Inter', sans-serif;
+    }
+    .ruler-minor-tick {
+      position: absolute;
+      top: 0;
+      width: 1px;
+      height: 10px;
+      background: #64748b;
+    }
+    .ruler-mid-tick {
+      position: absolute;
+      top: 0;
+      width: 1.5px;
+      height: 18px;
+      background: #1e293b;
+    }
+    .ruler-major-tick {
+      position: absolute;
+      top: 0;
+      width: 2.5px;
+      height: 27px;
+      background: #0f172a;
+    }
+    .ruler-major-label {
+      position: absolute;
+      top: 29px;
+      transform: translateX(-50%);
+      font-size: 12px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .ruler-frac-label {
+      position: absolute;
+      top: 46px;
+      transform: translateX(-50%);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #0369a1;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .ruler-pointer-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2.5px;
+      background: #dc2626;
+      z-index: 15;
+      pointer-events: none;
+      box-shadow: 0 0 6px rgba(220, 38, 38, 0.55);
+      transition: left 0.05s linear;
+    }
+    .ruler-pointer-head {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 10px solid #dc2626;
+    }
+    .ruler-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 7px;
+    }
+    .ruler-slider {
+      flex: 1;
+      accent-color: #dc2626;
+      cursor: pointer;
+    }
+
+    /* Level Header Banners */
+    .textbook-header-l1 {
+      background: linear-gradient(180deg, #b8e8fc 0%, #cceeff 65%, #e2f5fe 100%);
+      border-bottom: 3px dashed #ffffff;
+      box-shadow: 0 2px 6px rgba(14, 116, 144, 0.12);
+    }
+    .textbook-header-l2 {
+      background: linear-gradient(180deg, #fef08a 0%, #fef9c3 65%, #fefce8 100%);
+      border-bottom: 3px dashed #ffffff;
+      box-shadow: 0 2px 6px rgba(202, 138, 4, 0.14);
+    }
+    .textbook-header-l3 {
+      background: linear-gradient(180deg, #bbf7d0 0%, #dcfce7 65%, #f0fdf4 100%);
+      border-bottom: 3px dashed #ffffff;
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.14);
+    }
+    .textbook-header-l4 {
+      background: linear-gradient(180deg, #fbcfe8 0%, #fce7f3 65%, #fdf2f8 100%);
+      border-bottom: 3px dashed #ffffff;
+      box-shadow: 0 2px 6px rgba(190, 24, 93, 0.14);
+    }
+    .textbook-header-l5 {
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 65%, #f0f9ff 100%);
+      border-bottom: 3px dashed #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.14);
+    }
+    .textbook-header-l6 {
+      background: linear-gradient(180deg, #fed7aa 0%, #ffedd5 65%, #fff7ed 100%);
+      border-bottom: 3px dashed #ffffff;
+      box-shadow: 0 2px 6px rgba(194, 65, 12, 0.14);
+    }
+    .textbook-header-l7 {
+      background: linear-gradient(180deg, #c7d2fe 0%, #e0e7ff 65%, #eef2ff 100%);
+      border-bottom: 3px dashed #ffffff;
+      box-shadow: 0 2px 6px rgba(67, 56, 202, 0.14);
+    }
+    .textbook-header-l8 {
+      background: linear-gradient(180deg, #fbcfe8 0%, #fae8ff 65%, #fdf4ff 100%);
+      border-bottom: 3px dashed #ffffff;
+      box-shadow: 0 2px 6px rgba(162, 28, 175, 0.14);
+    }
+
+    /* Badges */
+    .badge-l1 {
+      background: #ffffff;
+      border: 2px solid #0284c7;
+      border-radius: 10px 10px 10px 2px;
+      color: #0369a1;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      box-shadow: 0 2px 4px rgba(2, 132, 199, 0.15);
+    }
+    .badge-l2 {
+      background: #ffffff;
+      border: 2px solid #f59e0b;
+      border-radius: 10px 10px 10px 2px;
+      color: #d97706;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      box-shadow: 0 2px 4px rgba(245, 158, 11, 0.15);
+    }
+    .badge-l3 {
+      background: #ffffff;
+      border: 2px solid #16a34a;
+      border-radius: 10px 10px 10px 2px;
+      color: #15803d;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      box-shadow: 0 2px 4px rgba(22, 163, 74, 0.15);
+    }
+    .badge-l4 {
+      background: #ffffff;
+      border: 2px solid #db2777;
+      border-radius: 10px 10px 10px 2px;
+      color: #be185d;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      box-shadow: 0 2px 4px rgba(219, 39, 119, 0.16);
+    }
+    .badge-l5 {
+      background: #ffffff;
+      border: 2px solid #0284c7;
+      border-radius: 10px 10px 10px 2px;
+      color: #0369a1;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      box-shadow: 0 2px 4px rgba(2, 132, 199, 0.16);
+    }
+    .badge-l6 {
+      background: #ffffff;
+      border: 2px solid #ea580c;
+      border-radius: 10px 10px 10px 2px;
+      color: #c2410c;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      box-shadow: 0 2px 4px rgba(234, 88, 12, 0.16);
+    }
+    .badge-l7 {
+      background: #ffffff;
+      border: 2px solid #4f46e5;
+      border-radius: 10px 10px 10px 2px;
+      color: #3730a3;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      box-shadow: 0 2px 4px rgba(79, 70, 229, 0.16);
+    }
+    .badge-l8 {
+      background: #ffffff;
+      border: 2px solid #c026d3;
+      border-radius: 10px 10px 10px 2px;
+      color: #a21caf;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      box-shadow: 0 2px 4px rgba(192, 38, 211, 0.16);
+    }
+
+    /* Teal/Emerald 3D-bevel ribbon for Level 1 */
+    .ribbon-bar {
+      background: linear-gradient(180deg, #22997a 0%, #2cb591 30%, #249e7e 80%, #187a60 100%);
+      border: 2px solid #156b54;
+      border-radius: 6px;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.35), 0 3px 6px rgba(0, 0, 0, 0.14);
+      transition: min-width 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
+      position: relative;
+      overflow: visible;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .ribbon-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 35%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 100%);
+      pointer-events: none;
+      border-radius: 4px 4px 0 0;
+    }
+    .ribbon-label {
+      color: #ffffff;
+      font-weight: 800;
+      text-shadow:
+        -1.5px -1.5px 0 #114b3c,
+         1.5px -1.5px 0 #114b3c,
+        -1.5px  1.5px 0 #114b3c,
+         1.5px  1.5px 0 #114b3c,
+         0px    2px   3px rgba(0,0,0,0.45);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    /* Pink rounded answer drop zone (Level 1) */
+    .answer-slot {
+      background-color: #ffffff;
+      border: 2.5px solid #f472b6;
+      border-radius: 10px;
+      box-shadow: inset 0 2px 4px rgba(244, 114, 182, 0.12);
+      transition: all 0.2s ease;
+    }
+    .answer-slot.drag-over,
+    .answer-slot.ready-target {
+      border-color: #ec4899;
+      background-color: #fdf2f8;
+      transform: scale(1.04);
+      box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.2);
+    }
+    .answer-slot.locked-filled {
+      border-color: #db2777;
+      background-color: #fffafd;
+    }
+    .answer-slot.correct {
+      border-color: #16a34a;
+      background-color: #f0fdf4;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    }
+    .answer-slot.incorrect {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+      animation: shake 0.38s ease-in-out;
+    }
+    .dropped-card-chip {
+      background: #eff6ff;
+      border: 1.5px solid #3b82f6;
+      border-radius: 7px;
+      padding: 2px 7px;
+      cursor: grab;
+      box-shadow: 0 1px 3px rgba(37, 99, 235, 0.15);
+    }
+    .dropped-card-chip:active {
+      cursor: grabbing;
+    }
+
+    /* Level 2 Place Cards & Pills */
+    .place-box {
+      background: linear-gradient(180deg, #ffffff 0%, #fdf8ff 100%);
+      border-width: 2.5px;
+      border-style: solid;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06);
+      font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .dist-pill-top {
+      background: #ffffff;
+      border: 2px solid #3b82f6;
+      border-radius: 14px;
+      box-shadow: 0 2px 4px rgba(59, 130, 246, 0.12);
+    }
+    .dist-pill-bottom {
+      background: #ffffff;
+      border: 2.5px solid #3b82f6;
+      border-radius: 14px;
+      box-shadow: inset 0 2px 4px rgba(59, 130, 246, 0.1);
+      transition: all 0.2s ease;
+    }
+    .dist-pill-bottom.correct {
+      border-color: #16a34a;
+      background-color: #f0fdf4;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    }
+    .dist-pill-bottom.incorrect {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+      animation: shake 0.38s ease-in-out;
+    }
+
+    /* Level 3 Joined Torchlight */
+    .torch-item {
+      filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.12));
+      transition: transform 0.18s ease, filter 0.2s ease;
+    }
+    .torch-item:hover {
+      transform: translateY(-1px);
+    }
+    .torch-handle-box {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      height: 46px;
+      background: #ffffff;
+      border: 2.5px solid #1e293b;
+      border-right: none;
+      border-radius: 23px 0 0 23px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 16px;
+      padding-right: 6px;
+      z-index: 2;
+    }
+    .torch-switch-dot {
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #64748b;
+      border: 1.5px solid #1e293b;
+    }
+    .torch-body-label {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      color: #1e293b;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .torch-head-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 158px;
+      height: 78px;
+      flex-shrink: 0;
+      margin-left: -1px;
+      z-index: 3;
+      transition: transform 0.2s ease;
+    }
+    @media (min-width: 640px) {
+      .torch-head-wrap {
+        width: 170px;
+        height: 82px;
+      }
+    }
+    .torch-head-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+    .torch-head-fill {
+      fill: #ffffff;
+      transition: fill 0.2s ease;
+    }
+    .torch-head-rim {
+      transition: stroke 0.2s ease;
+    }
+    .torch-head-content {
+      position: relative;
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding-left: 12px;
+      padding-right: 4px;
+    }
+    .torch-head-wrap.correct .torch-head-fill { fill: #f0fdf4; }
+    .torch-head-wrap.correct .torch-head-rim { stroke: #16a34a !important; }
+    .torch-head-wrap.incorrect .torch-head-fill { fill: #fef2f2; }
+    .torch-head-wrap.incorrect .torch-head-rim { stroke: #dc2626 !important; }
+    .torch-head-wrap.incorrect { animation: shake 0.38s ease-in-out; }
+
+    /* Unit dropdown styling with dotted units */
+    .unit-select {
+      font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
+      font-weight: 800;
+      text-align: center;
+      border: 2px solid #cbd5e1;
+      border-radius: 7px;
+      background-color: #fff1f2;
+      color: #db2777;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .unit-select:focus {
+      border-color: #ec4899;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18);
+    }
+    .unit-select:disabled {
+      cursor: default;
+      opacity: 0.92;
+    }
+
+    /* Level 4 Table & Story Box */
+    .l4-story-box {
+      background: linear-gradient(180deg, #fffdfd 0%, #fdf2f8 100%);
+      border: 2px solid #f472b6;
+      border-radius: 14px;
+      box-shadow: 0 3px 8px rgba(219, 39, 119, 0.08);
+      font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
+      font-weight: 600;
+      color: #1e293b;
+      line-height: 1.75;
+    }
+    .l4-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: #ffffff;
+      border: 2px solid #94a3b8;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+    }
+    .l4-table th {
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      border-bottom: 2px solid #94a3b8;
+      border-right: 1.5px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .l4-table th:last-child { border-right: none; }
+    .l4-table td {
+      border-bottom: 1.5px solid #cbd5e1;
+      border-right: 1.5px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .l4-table td:last-child { border-right: none; }
+    .l4-table tr:last-child td { border-bottom: none; }
+    .l4-cell-status.correct {
+      background-color: #f0fdf4 !important;
+      box-shadow: inset 0 0 0 2px #16a34a;
+    }
+    .l4-cell-status.incorrect {
+      background-color: #fef2f2 !important;
+      box-shadow: inset 0 0 0 2px #dc2626;
+      animation: shake 0.38s ease-in-out;
+    }
+
+    /* Level 5 Matching nodes */
+    .l5-node {
+      background: #ffffff;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+    .l5-node:hover {
+      transform: translateY(-1px);
+      border-color: #38bdf8;
+    }
+    .l5-node.selected {
+      border-color: #ec4899 !important;
+      background-color: #fdf2f8;
+      box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.22);
+      transform: scale(1.03);
+    }
+    .l5-node.matched-left { border-color: #ec4899; background-color: #fffafd; }
+    .l5-node.matched-mid { border-color: #0284c7; background-color: #f0f9ff; }
+    .l5-node.matched-right { border-color: #10b981; background-color: #f0fdf4; }
+    .l5-node.correct {
+      border-color: #16a34a !important;
+      background-color: #f0fdf4 !important;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
+    }
+    .l5-node.incorrect {
+      border-color: #dc2626 !important;
+      background-color: #fef2f2 !important;
+      animation: shake 0.38s ease-in-out;
+    }
+    .l5-veg-pill {
+      background: #ffffff;
+      border: 2px solid #2dd4bf;
+      border-radius: 9px;
+      box-shadow: 0 2px 4px rgba(20, 184, 166, 0.14);
+    }
+    .l5-gram-pill {
+      background: #ffffff;
+      border: 2px solid #f43f5e;
+      border-radius: 9px;
+      box-shadow: 0 2px 4px rgba(244, 63, 94, 0.12);
+    }
+    .l5-weight-box {
+      border: 2px solid #34d399;
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    /* Level 6 Compact Basket & Weight Checkbox Table */
+    .l6-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.07);
+    }
+    .l6-table td {
+      border-bottom: 1.5px solid #cbd5e1;
+      border-right: 1.5px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .l6-table td:last-child { border-right: none; }
+    .l6-table tr:last-child td { border-bottom: none; }
+    .l6-weight-checkbox {
+      width: 22px;
+      height: 22px;
+      border: 2px solid #0284c7;
+      border-radius: 5px;
+      background-color: #ffffff;
+      color: #16a34a;
+      font-weight: 900;
+      font-size: 14px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .l6-weight-checkbox:hover:not(:disabled) {
+      border-color: #0369a1;
+      background-color: #f0f9ff;
+      transform: scale(1.06);
+    }
+    .l6-weight-checkbox.checked {
+      border-color: #16a34a;
+      background-color: #f0fdf4;
+    }
+    .l6-answer-pill {
+      background: #ffffff;
+      border: 2px solid #f472b6;
+      border-radius: 10px;
+      padding: 4px 8px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: inset 0 2px 4px rgba(244, 114, 182, 0.1);
+      transition: all 0.2s ease;
+    }
+    .l6-answer-pill.correct {
+      border-color: #16a34a;
+      background-color: #f0fdf4;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    }
+    .l6-answer-pill.incorrect {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+      animation: shake 0.38s ease-in-out;
+    }
+
+    /* Level 7 Vegetable Fractional Form Table */
+    .l7-prompt-banner {
+      background: linear-gradient(90deg, #dcfce7 0%, #f0fdf4 100%);
+      border: 2px solid #86efac;
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .l7-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: #ffffff;
+      border: 2px solid #f472b6;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+    .l7-table th {
+      background: #f9a8d4;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.85rem;
+      border-bottom: 2px solid #ec4899;
+      border-right: 1.5px solid #f472b6;
+      padding: 7px 8px;
+      text-align: center;
+    }
+    .l7-table th:last-child { border-right: none; }
+    .l7-table td {
+      border-bottom: 1.5px solid #cbd5e1;
+      border-right: 1.5px solid #cbd5e1;
+      padding: 7px 8px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .l7-table td:last-child { border-right: none; }
+    .l7-table tr:last-child td { border-bottom: none; }
+    .l7-ans-cell.correct {
+      background-color: #f0fdf4 !important;
+      box-shadow: inset 0 0 0 2px #16a34a;
+    }
+    .l7-ans-cell.incorrect {
+      background-color: #fef2f2 !important;
+      box-shadow: inset 0 0 0 2px #dc2626;
+      animation: shake 0.38s ease-in-out;
+    }
+
+    /* Level 8 Choose the Correct Answer Cards */
+    .l8-q-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .l8-q-card.correct {
+      border-color: #16a34a;
+      background-color: #f0fdf4;
+    }
+    .l8-q-card.incorrect {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+      animation: shake 0.38s ease-in-out;
+    }
+    .l8-opt-btn {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 6px 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 46px;
+    }
+    .l8-opt-btn:hover:not(:disabled) {
+      border-color: #c026d3;
+      background: #fdf4ff;
+      transform: translateY(-1px);
+    }
+    .l8-opt-btn.selected {
+      border-color: #c026d3;
+      background: #fae8ff;
+      box-shadow: 0 0 0 3px rgba(192, 38, 211, 0.22);
+    }
+    .l8-opt-btn.correct {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+    }
+    .l8-opt-btn.incorrect {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+    }
+
+    /* Numeric inputs */
+    .frac-input, .km-m-input {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      text-align: center;
+      border: 2px solid #cbd5e1;
+      border-radius: 6px;
+      background-color: #f8fafc;
+      color: #ec4899;
+      outline: none;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .frac-input:focus, .km-m-input:focus {
+      border-color: #ec4899;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18);
+    }
+    .frac-input::placeholder, .km-m-input::placeholder {
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    /* Soft peach/orange option container for Stage 1 */
+    .option-bank {
+      background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 100%);
+      border: 2px solid #fb923c;
+      border-radius: 14px;
+      box-shadow: inset 0 2px 8px rgba(251, 146, 60, 0.18);
+    }
+    .fraction-tile {
+      background: #ffffff;
+      border: 2px solid #60a5fa;
+      border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(37, 99, 235, 0.12);
+      cursor: grab;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.2s ease;
+    }
+    .fraction-tile:hover:not(.used) {
+      transform: translateY(-2px);
+      border-color: #2563eb;
+      box-shadow: 0 6px 12px rgba(37, 99, 235, 0.2);
+    }
+    .fraction-tile:active:not(.used) {
+      cursor: grabbing;
+      transform: scale(0.97);
+    }
+    .fraction-tile.selected {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3);
+      transform: scale(1.05);
+    }
+    .fraction-tile.used {
+      opacity: 0.32;
+      cursor: default;
+      pointer-events: none;
+      border-style: dashed;
+    }
+
+    /* Stacked fraction formatting */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.05;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+    }
+    .frac-num {
+      padding: 0 4px 2px 4px;
+      border-bottom: 2px solid #1e293b;
+    }
+    .frac-den {
+      padding: 2px 4px 0 4px;
+    }
+
+    .tts-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #38bdf8;
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      vertical-align: middle;
+    }
+    .tts-btn:hover {
+      background: #e0f2fe;
+      border-color: #0284c7;
+    }
+    .tts-btn.speaking {
+      background: #fef08a;
+      border-color: #eab308;
+      color: #713f12;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center p-1.5 sm:p-3 md:p-4">
+
+  <!-- Main LMS Game Container -->
+  <div class="w-full max-w-4xl bg-white rounded-2xl shadow-xl border border-sky-200 overflow-hidden">
+
+    <!-- Top LMS Meta Bar -->
+    <div class="bg-slate-800 text-white px-3 py-1.5 flex items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex flex-wrap items-center gap-2 min-w-0">
+        <a href="index.html" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-2.5 py-0.5 rounded-md border border-slate-500 transition">
+          ← Home
+        </a>
+        <span class="bg-sky-500 text-white font-bold px-2.5 py-0.5 rounded-md tracking-wide" id="gameCodeBadge">T2_NovW3_M514a</span>
+        <span class="text-slate-300 font-semibold truncate" id="studentInfoBadge">T2_NovW3_M514a • Measurements</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 shrink-0">
+        <div class="inline-flex rounded-md overflow-hidden border border-slate-500 text-xs font-extrabold">
+          <button type="button" id="langEnBtn" onclick="setMedium('EN')" class="bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer">EN</button>
+          <button type="button" id="langTaBtn" onclick="setMedium('TA')" class="bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer">தமிழ்</button>
+        </div>
+        <button type="button" id="readAllTtsBtn" onclick="speakCurrentScreen()" class="bg-sky-600 hover:bg-sky-500 text-white font-extrabold px-2 py-0.5 rounded-md text-xs cursor-pointer">
+          🔊 Read All
+        </button>
+        <span class="bg-slate-700 px-2 py-0.5 rounded-md text-sky-300 font-mono font-bold" id="timerDisplay">00:00:00</span>
+        <span class="bg-slate-700 px-2 py-0.5 rounded-md text-amber-300 font-bold" id="levelDisplay">Level1-M05-4.1</span>
+        <span class="bg-indigo-700 px-2 py-0.5 rounded-md text-indigo-100 font-bold border border-indigo-500" id="trialBadge">Trial 1/3</span>
+        <span class="bg-slate-700 px-2 py-0.5 rounded-md text-emerald-300 font-bold" id="scoreCounter">Score: 0/36</span>
+        <button
+          type="button"
+          id="adminSkipBtn"
+          onclick="openSkipLevelModal()"
+          aria-label="Advance"
+          class="opacity-45 hover:opacity-100 focus:opacity-100 bg-slate-700/80 text-slate-300 hover:text-white border border-slate-500/50 font-extrabold px-2 py-0.5 rounded transition cursor-pointer text-xs select-none"
+        >→</button>
+      </div>
+    </div>
+
+    <!-- Textbook Header -->
+    <header id="textbookHeader" class="textbook-header-l1 px-3 py-2 sm:px-5 sm:py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div class="badge-l1 px-2.5 py-0.5 text-sm sm:text-lg tracking-tight" id="badgeActivityCode">
+          4.1
+        </div>
+        <h1 id="mainQuestionTitle" class="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight">
+          Write the length of the ribbon in metres.
+        </h1>
+        <button type="button" onclick="speakQuestionTitle()" class="tts-btn" title="Listen to question">
+          🔊 Question
+        </button>
+      </div>
+      <span id="conversionHintBadge" class="text-xs font-semibold text-sky-900 bg-white/80 px-2.5 py-0.5 rounded-full border border-sky-300">
+        100 c.m. = 1 m.
+      </span>
+    </header>
+
+    <!-- Instruction Helper Pill -->
+    <div class="bg-sky-50/80 border-b border-sky-100 px-3 py-1.5 flex flex-wrap items-center justify-center gap-2 text-center text-xs text-slate-700 font-medium">
+      <span id="levelSubHeader">
+        Level1-M05-4.1 (Trial 1/3): Drag or tap an answer card on the right to place it in the box, then select the unit (m.).
+      </span>
+      <button type="button" onclick="speakInstruction()" class="tts-btn" title="Listen to instruction">
+        🔊 Instruction
+      </button>
+    </div>
+
+    <!-- Student Q&A Voice Recording & Drive Upload Bar -->
+    <div class="bg-amber-50/80 border-b border-amber-200 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="font-extrabold text-amber-950">🎙️ Student Q&amp;A Reply:</span>
+        <button type="button" id="recStartBtn" onclick="startQaRecording()" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold px-2.5 py-1 rounded-lg cursor-pointer">
+          ● Record
+        </button>
+        <button type="button" id="recStopBtn" onclick="stopQaRecording()" disabled class="bg-slate-700 hover:bg-slate-800 disabled:opacity-40 text-white font-extrabold px-2.5 py-1 rounded-lg cursor-pointer">
+          ■ Stop
+        </button>
+        <span id="recTimerLabel" class="font-mono font-bold text-slate-700">00:00</span>
+        <audio id="qaAudioPreview" controls class="h-7 max-w-[200px] hidden"></audio>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <span id="qaUploadStatus" class="font-semibold text-slate-600">
+          Compact Opus (~2 KB/s) → Drive Folder
+        </span>
+        <button type="button" id="recUploadBtn" onclick="uploadQaRecordingNow()" disabled class="bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-extrabold px-2.5 py-1 rounded-lg cursor-pointer">
+          ☁ Save Voice
+        </button>
+      </div>
+    </div>
+
+    <!-- Game Workspace -->
+    <main id="gameMain" class="p-2.5 sm:p-4 bg-white">
+      <!-- Horizontal Virtual Ruler with Scroll Slider & Pointer (Top for Length levels 4.1 - 4.4) -->
+      <div id="virtualRulerContainer" class="mb-3"></div>
+
+      <div id="workspaceFrame" class="border-2 border-slate-200 rounded-2xl p-2.5 sm:p-4 bg-slate-50/40 shadow-inner">
+        <div id="workspaceGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+          <!-- Left & Center Section -->
+          <div id="rowsContainer" class="lg:col-span-8 flex flex-col justify-between gap-3 sm:gap-4"></div>
+
+          <!-- Right Section: Peach Option Bank (Level 1 only) -->
+          <div id="optionBankWrapper" class="lg:col-span-4 flex flex-col">
+            <div class="option-bank p-3 flex-1 flex flex-col justify-center">
+              <div class="text-center text-xs font-bold text-orange-900/80 uppercase tracking-wider mb-2">
+                Answer Cards (Options)
+              </div>
+              <div id="optionsContainer" class="grid grid-cols-2 gap-3 place-items-center"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Feedback Banner -->
+      <div id="feedbackBanner" class="mt-2.5 hidden rounded-xl px-3.5 py-2 text-center font-bold text-xs sm:text-sm transition-all"></div>
+
+      <!-- Action Buttons Bar -->
+      <div class="mt-3 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+        <button
+          id="checkBtn"
+          onclick="checkAnswers()"
+          class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition flex items-center gap-2 cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>Check Answers</span>
+        </button>
+
+        <button
+          id="clearBtn"
+          onclick="clearCurrentSlots()"
+          class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition flex items-center gap-2 cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+          <span>Clear</span>
+        </button>
+
+        <button
+          id="trial2Btn"
+          onclick="startTrial(2, true)"
+          class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition flex items-center gap-2 cursor-pointer ring-2 ring-sky-300"
+        >
+          <span>Trial 2</span>
+        </button>
+
+        <button
+          id="trial3Btn"
+          onclick="startTrial(3, true)"
+          class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition flex items-center gap-2 cursor-pointer ring-2 ring-purple-300"
+        >
+          <span>Trial 3</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- LMS Completion & Submission Summary Modal -->
+  <div id="completionModal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-emerald-300 text-center space-y-4">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl font-extrabold">
+        ★
+      </div>
+      <h2 class="text-xl font-extrabold text-slate-900">Congratulations!</h2>
+      <p class="text-sm text-slate-600 font-medium" id="completionSubText">
+        You have completed all levels of T2_NovW3_M514a (Level1-M05-4.1 through Level8-M05-4.8) across all 3 trials!
+      </p>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-left text-xs sm:text-sm space-y-1.5">
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Student ID:</span> <span class="font-bold text-indigo-700" id="sumStudentId">--</span></div>
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Name:</span> <span class="font-bold text-slate-800" id="sumStudentName">--</span></div>
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Level1-M05-4.1:</span> <span class="font-bold text-blue-700" id="sumL1">--</span></div>
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Level2-M05-4.2:</span> <span class="font-bold text-purple-700" id="sumL2">--</span></div>
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Level3-M05-4.3:</span> <span class="font-bold text-emerald-700" id="sumL3">--</span></div>
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Level4-M05-4.4:</span> <span class="font-bold text-pink-700" id="sumL4">--</span></div>
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Level5-M05-4.5:</span> <span class="font-bold text-sky-700" id="sumL5">--</span></div>
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Level6-M05-4.6:</span> <span class="font-bold text-orange-700" id="sumL6">--</span></div>
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Level7-M05-4.7:</span> <span class="font-bold text-indigo-700" id="sumL7">--</span></div>
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Level8-M05-4.8:</span> <span class="font-bold text-fuchsia-700" id="sumL8">--</span></div>
+        <div class="flex justify-between border-t pt-1.5"><span class="text-slate-700 font-bold">Total Score:</span> <span class="font-extrabold text-emerald-600" id="sumTotal">--</span></div>
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">LMS Status:</span> <span class="font-bold text-amber-600" id="sumSyncStatus">Saved to AMelur-LMS-26-27T2 ✓</span></div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+        <button onclick="playAgainFullGame()" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm cursor-pointer">
+          Play Again
+        </button>
+        <a href="index.html" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm text-center">
+          Home
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Password Modal to Skip Directly to Next Level -->
+  <div id="skipPasswordModal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border-2 border-slate-300 text-center space-y-3.5">
+      <div class="w-11 h-11 bg-slate-100 text-slate-700 rounded-full flex items-center justify-center mx-auto text-xl font-extrabold">
+        →
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900">Next Level</h3>
+      <p class="text-xs sm:text-sm text-slate-600 font-medium" id="skipModalSubText">
+        Enter password to go to the next level.
+      </p>
+      <input
+        type="password"
+        id="skipPasswordInput"
+        placeholder="Password"
+        onkeydown="if(event.key === 'Enter') verifySkipPassword()"
+        class="w-full px-3.5 py-2.5 text-center font-bold text-slate-800 border-2 border-slate-300 focus:border-indigo-500 rounded-xl outline-none"
+      />
+      <div id="skipPasswordError" class="hidden text-xs font-bold text-rose-600">
+        Incorrect password. Please try again.
+      </div>
+      <div class="flex gap-2.5 pt-1">
+        <button
+          onclick="closeSkipLevelModal()"
+          class="flex-1 py-2 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm cursor-pointer"
+        >
+          Cancel
+        </button>
+        <button
+          onclick="verifySkipPassword()"
+          class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm cursor-pointer"
+        >
+          Go →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyEawiL-U64k9cpJXIyBtwbNJGq6vQ-uA78INfHwUZ0S85ZoH903ZyRhhDxAZjWkBvT_w/exec";
+    const AUDIO_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
+    const AUDIO_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link";
+    const TEACHER_SKIP_PASSWORD = "pups";
+
+
+
+let currentMedium = "EN"; // "EN" or "TA"
+
+    const MEDIUM_TEXT = {
+      EN: {
+        readAll: "🔊 Read All",
+        questionBtn: "🔊 Question",
+        instructionBtn: "🔊 Instruction",
+        levels: {
+          1: {
+            code: "4.1",
+            title: "Write the length of the ribbon in metres.",
+            hint: "100 c.m. = 1 m.",
+            instruction: (t) => `Level1-M05-4.1 (Trial ${t}/3): Drag or tap an answer card on the right to place it in an empty box (tap or drag a placed card to move/remove it), then select the unit (m.).`
+          },
+          2: {
+            code: "4.2",
+            title: "Write the distance between the two places in kilometres and metres.",
+            hint: "1 k.m. = 1000 m.",
+            instruction: (t) => `Level2-M05-4.2 (Trial ${t}/3): Fill in the distance and choose the matching units (k.m. and m.) from each dropdown.`
+          },
+          3: {
+            code: "4.3",
+            title: "Write the fractional form.",
+            hint: "100 c.m. = 1 m. • 1000 m. = 1 k.m.",
+            instruction: (t) => `Level3-M05-4.3 (Trial ${t}/3): Enter the mixed fraction and choose the matching unit (m. or k.m.) inside each torchlight.`
+          },
+          4: {
+            code: "4.4",
+            title: "Answer the questions.",
+            hint: "1 k.m. = 1000 m. • ¼ k.m. = 250 m.",
+            instruction: (t) => `Level4-M05-4.4 (Trial ${t}/3): Select the unit in the 2nd column and fill in the distance in k.m. and m. in the 3rd column.`
+          },
+          5: {
+            code: "4.5",
+            title: "Match.",
+            hint: "1 k.g. = 1000 gram",
+            instruction: (t) => `Level5-M05-4.5 (Trial ${t}/3): Tap a vegetable on the left, its matching gram box in the middle, and its matching weight on the right.`
+          },
+          6: {
+            code: "4.6",
+            title: "Tick (✓) required weights & write in k.g. and g.",
+            hint: "1 k.g. = 1000 g.",
+            instruction: (t) => `Level6-M05-4.6 (Trial ${t}/3): Tick (✓) the required weights and fill in k.g. and g.`
+          },
+          7: {
+            code: "4.7",
+            title: "Express the vegetable quantities as fractions.",
+            hint: "250 g. = ¼ k.g. • 500 g. = ½ k.g. • 750 g. = ¾ k.g.",
+            instruction: (t) => `Level7-M05-4.7 (Trial ${t}/3): Fill in the fractional form (whole number if needed, numerator, denominator, and k.g. unit) for each vegetable.`
+          },
+          8: {
+            code: "4.8",
+            title: "Choose the correct answer.",
+            hint: "1 k.g. = 1000 g. • 1 ℓ = 1000 mℓ",
+            instruction: (t) => `Level8-M05-4.8 (Trial ${t}/3): Tap the correct option (a, b, c, or d) for each of the 4 questions.`
+          }
+        }
+      },
+      TA: {
+        readAll: "🔊 அனைத்தையும் வாசி",
+        questionBtn: "🔊 கேள்வி",
+        instructionBtn: "🔊 வழிமுறை",
+        levels: {
+          1: {
+            code: "4.1",
+            title: "நாடாவின் நீளத்தை மீட்டரில் எழுதுக.",
+            hint: "100 செ.மீ. = 1 மீ.",
+            instruction: (t) => `நிலை 1 (முயற்சி ${t}/3): வலப்புறம் உள்ள விடை அட்டையை இழுத்து அல்லது தொட்டு காலிப் பெட்டியில் வைத்து, அலகை (மீ.) தேர்ந்தெடுக்கவும்.`
+          },
+          2: {
+            code: "4.2",
+            title: "இரு இடங்களுக்கு இடைப்பட்ட தொலைவை கிலோமீட்டர் மற்றும் மீட்டரில் எழுதுக.",
+            hint: "1 கி.மீ. = 1000 மீ.",
+            instruction: (t) => `நிலை 2 (முயற்சி ${t}/3): தொலைவு எண்களை நிரப்பி, கி.மீ. மற்றும் மீ. அலகுகளைத் தேர்ந்தெடுக்கவும்.`
+          },
+          3: {
+            code: "4.3",
+            title: "பின்ன வடிவில் எழுதுக.",
+            hint: "100 செ.மீ. = 1 மீ. • 1000 மீ. = 1 கி.மீ.",
+            instruction: (t) => `நிலை 3 (முயற்சி ${t}/3): கலப்புப் பின்ன எண்களையும் மீ. அல்லது கி.மீ. அலகையும் நிரப்பவும்.`
+          },
+          4: {
+            code: "4.4",
+            title: "கேள்விகளுக்கு விடையளிக்க.",
+            hint: "1 கி.மீ. = 1000 மீ. • ¼ கி.மீ. = 250 மீ.",
+            instruction: (t) => `நிலை 4 (முயற்சி ${t}/3): இரண்டாம் நெடுவரிசையில் அலகையும், மூன்றாம் நெடுவரிசையில் கி.மீ. மற்றும் மீ. தொலைவையும் நிரப்பவும்.`
+          },
+          5: {
+            code: "4.5",
+            title: "பொருத்துக.",
+            hint: "1 கி.கி. = 1000 கிராம்",
+            instruction: (t) => `நிலை 5 (முயற்சி ${t}/3): இடப்புறக் காய்கறி, நடுவில் கிராம் மதிப்பு, வலப்புறம் எடைக் கல்லைத் தொட்டுப் பொருத்தவும்.`
+          },
+          6: {
+            code: "4.6",
+            title: "தேவையான எடைக் கற்களுக்கு (✓) டிக் செய்க & கி.கி., கி. என எழுதுக.",
+            hint: "1 கி.கி. = 1000 கி.",
+            instruction: (t) => `நிலை 6 (முயற்சி ${t}/3): தேவையான எடைக் கற்களைத் தேர்வு செய்து கி.கி. மற்றும் கி. மதிப்புகளை நிரப்பவும்.`
+          },
+          7: {
+            code: "4.7",
+            title: "காய்கறி அளவுகளைப் பின்னங்களாகக் குறிக்க.",
+            hint: "250 கி. = ¼ கி.கி. • 500 கி. = ½ கி.கி. • 750 கி. = ¾ கி.கி.",
+            instruction: (t) => `நிலை 7 (முயற்சி ${t}/3): ஒவ்வொரு காய்கறிக்கும் முழு எண், தொகுதி, பகுதி மற்றும் கி.கி. அலகை நிரப்பவும்.`
+          },
+          8: {
+            code: "4.8",
+            title: "சரியான விடையைத் தேர்ந்தெடுக்க.",
+            hint: "1 கி.கி. = 1000 கி. • 1 லி = 1000 மி.லி",
+            instruction: (t) => `நிலை 8 (முயற்சி ${t}/3): நான்கு கேள்விகளுக்கும் சரியான விடையை (அ, ஆ, இ, ஈ) தேர்ந்தெடுக்கவும்.`
+          }
+        }
+      }
+    };
+
+    function setMedium(med) {
+      currentMedium = med === "TA" ? "TA" : "EN";
+      document.documentElement.lang = currentMedium === "TA" ? "ta" : "en";
+      const enBtn = document.getElementById("langEnBtn");
+      const taBtn = document.getElementById("langTaBtn");
+      if (enBtn && taBtn) {
+        if (currentMedium === "EN") {
+          enBtn.className = "bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer";
+          taBtn.className = "bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer";
+        } else {
+          taBtn.className = "bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer";
+          enBtn.className = "bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer";
+        }
+      }
+      applyMediumHeaders();
+      renderBoard();
+    }
+
+    function applyMediumHeaders() {
+      const pack = MEDIUM_TEXT[currentMedium] || MEDIUM_TEXT.EN;
+      const lvlPack = pack.levels[currentLevel] || pack.levels[1];
+      document.getElementById("readAllTtsBtn").textContent = pack.readAll;
+      document.getElementById("badgeActivityCode").textContent = lvlPack.code;
+      document.getElementById("mainQuestionTitle").textContent = lvlPack.title;
+      document.getElementById("conversionHintBadge").textContent = lvlPack.hint;
+      document.getElementById("levelSubHeader").textContent = lvlPack.instruction(currentTrial);
+      document.querySelectorAll(".tts-btn").forEach((btn, idx) => {
+        btn.textContent = idx === 0 ? pack.questionBtn : pack.instructionBtn;
+      });
+    }
+
+    function speakText(text, langOverride = null) {
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const targetLang = langOverride || (currentMedium === "TA" ? "ta-IN" : "en-IN");
+        const cleanText = String(text || "").replace(/\s+/g, " ").trim();
+        if (!cleanText) return;
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        utter.lang = targetLang;
+        utter.rate = 0.95;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const matched = voices.find(v => String(v.lang || "").toLowerCase().startsWith(targetLang.slice(0, 2).toLowerCase()));
+        if (matched) utter.voice = matched;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function speakQuestionTitle() {
+      const pack = MEDIUM_TEXT[currentMedium] || MEDIUM_TEXT.EN;
+      const lvlPack = pack.levels[currentLevel] || pack.levels[1];
+      let details = "";
+      if (currentLevel === 8 && Array.isArray(currentRows) && currentRows.length) {
+        details = " " + currentRows.map((q, i) => `${i + 1}. ${(q.plainText || q.numLabel || "")}`).join(" ");
+      }
+      speakText(`${lvlPack.title} ${lvlPack.hint}${details}`);
+    }
+
+    function speakInstruction() {
+      const pack = MEDIUM_TEXT[currentMedium] || MEDIUM_TEXT.EN;
+      const lvlPack = pack.levels[currentLevel] || pack.levels[1];
+      speakText(lvlPack.instruction(currentTrial));
+    }
+
+    function speakCurrentScreen() {
+      const pack = MEDIUM_TEXT[currentMedium] || MEDIUM_TEXT.EN;
+      const lvlPack = pack.levels[currentLevel] || pack.levels[1];
+      speakText(`${lvlPack.title}. ${lvlPack.instruction(currentTrial)}`);
+    }
+
+    /* =====================================================================
+       1. VIRTUAL SCROLLABLE RULER WITH SLIDER & POINTER (LENGTH LEVELS 4.1-4.4)
+       ===================================================================== */
+    let activeRulerMode = 'cm_m';
+    let rulerPointerSteps = 0;
+
+    const RULER_MODES = {
+      mm_cm: {
+        label: 'm.m. & c.m.',
+        subUnit: 'm.m.',
+        mainUnit: 'c.m.',
+        subPerMain: 10,
+        maxMain: 30,
+        stepSize: 1,
+        pxPerStep: 4,
+        minorEvery: 1,
+        midEvery: 5,
+        majorEvery: 10,
+        formatReadout(steps) {
+          const cm = Math.floor(steps / 10);
+          const mm = steps % 10;
+          return `${steps} m.m. = ${cm} c.m. ${mm} m.m.`;
+        }
+      },
+      cm_m: {
+        label: 'c.m. & m.',
+        subUnit: 'c.m.',
+        mainUnit: 'm.',
+        subPerMain: 100,
+        maxMain: 5,
+        stepSize: 5,
+        pxPerStep: 12.5,
+        minorEvery: 1,
+        midEvery: 10,
+        majorEvery: 20,
+        formatReadout(steps) {
+          const totalCm = steps * 5;
+          const m = Math.floor(totalCm / 100);
+          const cm = totalCm % 100;
+          let fracStr = '';
+          if (cm === 25) fracStr = m > 0 ? ` (${m} ¼ m.)` : ` (¼ m.)`;
+          else if (cm === 50) fracStr = m > 0 ? ` (${m} ½ m.)` : ` (½ m.)`;
+          else if (cm === 75) fracStr = m > 0 ? ` (${m} ¾ m.)` : ` (¾ m.)`;
+          else if (cm === 0 && m > 0) fracStr = ` (${m} m.)`;
+          return `${totalCm} c.m. = ${m} m. ${cm} c.m.${fracStr}`;
+        }
+      },
+      m_km: {
+        label: 'm. & k.m.',
+        subUnit: 'm.',
+        mainUnit: 'k.m.',
+        subPerMain: 1000,
+        maxMain: 10,
+        stepSize: 50,
+        pxPerStep: 8.5,
+        minorEvery: 1,
+        midEvery: 10,
+        majorEvery: 20,
+        formatReadout(steps) {
+          const totalM = steps * 50;
+          const km = Math.floor(totalM / 1000);
+          const m = totalM % 1000;
+          let fracStr = '';
+          if (m === 250) fracStr = km > 0 ? ` (${km} ¼ k.m.)` : ` (¼ k.m.)`;
+          else if (m === 500) fracStr = km > 0 ? ` (${km} ½ k.m.)` : ` (½ k.m.)`;
+          else if (m === 750) fracStr = km > 0 ? ` (${km} ¾ k.m.)` : ` (¾ k.m.)`;
+          else if (m === 0 && km > 0) fracStr = ` (${km} k.m.)`;
+          return `${totalM} m. = ${km} k.m. ${m} m.${fracStr}`;
+        }
+      }
+    };
+
+    function setVirtualRulerMode(mode) {
+      if (!RULER_MODES[mode]) return;
+      activeRulerMode = mode;
+      rulerPointerSteps = 0;
+      renderLengthScalesForLevel(currentLevel);
+    }
+
+    function updateRulerPointer(stepVal, shouldAutoScroll = true) {
+      const cfg = RULER_MODES[activeRulerMode];
+      const maxSteps = Math.round((cfg.maxMain * cfg.subPerMain) / cfg.stepSize);
+      rulerPointerSteps = Math.max(0, Math.min(maxSteps, parseInt(stepVal, 10) || 0));
+
+      const leftPx = 24 + rulerPointerSteps * cfg.pxPerStep;
+      const pointerEl = document.getElementById('rulerPointerLine');
+      const readoutEl = document.getElementById('rulerPointerReadout');
+      const sliderEl = document.getElementById('rulerRangeSlider');
+      const viewportEl = document.getElementById('rulerScrollViewport');
+
+      if (pointerEl) pointerEl.style.left = `${leftPx}px`;
+      if (readoutEl) readoutEl.textContent = cfg.formatReadout(rulerPointerSteps);
+      if (sliderEl && parseInt(sliderEl.value, 10) !== rulerPointerSteps) {
+        sliderEl.value = String(rulerPointerSteps);
+      }
+
+      if (shouldAutoScroll && viewportEl) {
+        const viewW = viewportEl.clientWidth;
+        const targetScroll = Math.max(0, leftPx - viewW * 0.5);
+        viewportEl.scrollTo({ left: targetScroll, behavior: 'smooth' });
+      }
+    }
+
+    function handleRulerStripClick(event) {
+      const stripEl = document.getElementById('rulerStripCanvas');
+      if (!stripEl) return;
+      const rect = stripEl.getBoundingClientRect();
+      const clickX = event.clientX - rect.left - 24;
+      const cfg = RULER_MODES[activeRulerMode];
+      const nearestStep = Math.round(clickX / cfg.pxPerStep);
+      updateRulerPointer(nearestStep, false);
+    }
+
+    function renderLengthScalesForLevel(lvl, resetDefaultMode = false) {
+      const container = document.getElementById('virtualRulerContainer');
+      if (!container) return;
+
+      if (lvl > 4) {
+        container.classList.add('hidden');
+        container.innerHTML = '';
+        return;
+      }
+
+      if (resetDefaultMode) {
+        activeRulerMode = lvl === 1 ? 'cm_m' : 'm_km';
+        rulerPointerSteps = 0;
+      }
+
+      container.classList.remove('hidden');
+      const cfg = RULER_MODES[activeRulerMode];
+      const maxSteps = Math.round((cfg.maxMain * cfg.subPerMain) / cfg.stepSize);
+      const totalWidthPx = 48 + maxSteps * cfg.pxPerStep;
+
+      let ticksHTML = '';
+      for (let s = 0; s <= maxSteps; s++) {
+        const x = 24 + s * cfg.pxPerStep;
+        if (s % cfg.majorEvery === 0) {
+          const mainVal = (s * cfg.stepSize) / cfg.subPerMain;
+          const subVal = s * cfg.stepSize;
+          const topLabel = s === 0 ? `0 (${cfg.mainUnit})` : `${mainVal}`;
+          const botLabel = s === 0 ? `0 (${cfg.subUnit})` : `${subVal}`;
+          ticksHTML += `
+            <div class="ruler-major-tick" style="left:${x}px;"></div>
+            <div class="ruler-major-label" style="left:${x}px;">${topLabel}</div>
+            <div class="ruler-frac-label" style="left:${x}px;">${botLabel}</div>
+          `;
+        } else if (s % cfg.midEvery === 0) {
+          const subVal = s * cfg.stepSize;
+          const midText = activeRulerMode === 'mm_cm' ? `${(s * cfg.stepSize) / 10}` : `${subVal}`;
+          ticksHTML += `
+            <div class="ruler-mid-tick" style="left:${x}px;"></div>
+            <div class="ruler-frac-label" style="left:${x}px;">${midText}</div>
+          `;
+        } else {
+          ticksHTML += `<div class="ruler-minor-tick" style="left:${x}px;"></div>`;
+        }
+      }
+
+      const modeButtonsHTML = Object.entries(RULER_MODES).map(([key, mObj]) => {
+        const isActive = key === activeRulerMode;
+        const btnCls = isActive
+          ? 'bg-sky-600 text-white border-sky-700 shadow-sm'
+          : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50';
+        return `
+          <button
+            type="button"
+            onclick="setVirtualRulerMode('${key}')"
+            class="px-2.5 py-1 rounded-lg border text-xs font-extrabold transition cursor-pointer ${btnCls}"
+          >
+            ${mObj.label}
+          </button>
+        `;
+      }).join('');
+
+      const pointerLeftPx = 24 + rulerPointerSteps * cfg.pxPerStep;
+
+      container.innerHTML = `
+        <div class="virtual-ruler-panel">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-xs font-extrabold text-slate-700 uppercase tracking-wide mr-1">Virtual Ruler:</span>
+              ${modeButtonsHTML}
+            </div>
+            <div class="bg-rose-50 border border-rose-300 text-rose-900 px-2.5 py-0.5 rounded-lg text-xs sm:text-sm font-extrabold font-mono">
+              Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span>
+            </div>
+          </div>
+
+          <div id="rulerScrollViewport" class="ruler-scroll-viewport">
+            <div
+              id="rulerStripCanvas"
+              onclick="handleRulerStripClick(event)"
+              class="ruler-strip cursor-crosshair"
+              style="width:${totalWidthPx}px; min-width:${totalWidthPx}px;"
+              title="Tap anywhere on the ruler or drag the slider below to move the pointer"
+            >
+              ${ticksHTML}
+              <div id="rulerPointerLine" class="ruler-pointer-line" style="left:${pointerLeftPx}px;">
+                <div class="ruler-pointer-head"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ruler-slider-row">
+            <span class="text-[11px] font-extrabold text-slate-600 shrink-0">0</span>
+            <input
+              id="rulerRangeSlider"
+              type="range"
+              min="0"
+              max="${maxSteps}"
+              step="1"
+              value="${rulerPointerSteps}"
+              oninput="updateRulerPointer(this.value, true)"
+              aria-label="Slide virtual ruler pointer"
+              class="ruler-slider"
+            />
+            <span class="text-[11px] font-extrabold text-slate-600 shrink-0">${cfg.maxMain} ${cfg.mainUnit}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function openSkipLevelModal() {
+      const modal = document.getElementById('skipPasswordModal');
+      const input = document.getElementById('skipPasswordInput');
+      const err = document.getElementById('skipPasswordError');
+      const sub = document.getElementById('skipModalSubText');
+
+      err.classList.add('hidden');
+      input.value = '';
+      if (currentLevel < 8) {
+        sub.textContent = `Enter password to move from Level ${currentLevel} to Level ${currentLevel + 1}.`;
+      } else {
+        sub.textContent = 'You are on the final level (Level8-M05-4.8). Enter password to open summary.';
+      }
+      modal.classList.remove('hidden');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeSkipLevelModal() {
+      document.getElementById('skipPasswordModal').classList.add('hidden');
+    }
+
+    function verifySkipPassword() {
+      const entered = document.getElementById('skipPasswordInput').value.trim();
+      const err = document.getElementById('skipPasswordError');
+
+      if (entered.toLowerCase() !== TEACHER_SKIP_PASSWORD.toLowerCase()) {
+        playSound('error');
+        err.classList.remove('hidden');
+        return;
+      }
+
+      playSound('place');
+      closeSkipLevelModal();
+
+      if (currentLevel < 8) {
+        setupLevel(currentLevel + 1, 1);
+      } else {
+        levelCompleted = true;
+        openFinalSummaryModal();
+      }
+    }
+
+    const ENGLISH_UNIT_OPTIONS = [
+      { value: 'mm', label: 'm.m.' },
+      { value: 'cm', label: 'c.m.' },
+      { value: 'm',  label: 'm.'   },
+      { value: 'km', label: 'k.m.' }
+    ];
+
+    function renderUnitDropdownHTML(selectedValue, onChangeAttr, disabledAttr, ariaLabel, extraClasses = '') {
+      const opts = ENGLISH_UNIT_OPTIONS.map(opt => {
+        const sel = selectedValue === opt.value ? 'selected' : '';
+        return `<option value="${opt.value}" ${sel}>${opt.label}</option>`;
+      }).join('');
+      return `
+        <select
+          ${disabledAttr}
+          onclick="event.stopPropagation()"
+          onchange="${onChangeAttr}"
+          aria-label="${ariaLabel}"
+          class="unit-select px-1 py-0.5 text-xs sm:text-sm ${extraClasses}"
+        >
+          <option value="" ${!selectedValue ? 'selected' : ''}>unit</option>
+          ${opts}
+        </select>
+      `;
+    }
+
+    const MASS_UNIT_OPTIONS = [
+      { value: 'mg', label: 'm.g.' },
+      { value: 'g',  label: 'g.'   },
+      { value: 'kg', label: 'k.g.' }
+    ];
+
+    function renderMassUnitDropdownHTML(selectedValue, onChangeAttr, disabledAttr, ariaLabel, extraClasses = '') {
+      const opts = MASS_UNIT_OPTIONS.map(opt => {
+        const sel = selectedValue === opt.value ? 'selected' : '';
+        return `<option value="${opt.value}" ${sel}>${opt.label}</option>`;
+      }).join('');
+      return `
+        <select
+          ${disabledAttr}
+          onchange="${onChangeAttr}"
+          aria-label="${ariaLabel}"
+          class="unit-select px-1 py-0.5 text-xs sm:text-sm ${extraClasses}"
+        >
+          <option value="" ${!selectedValue ? 'selected' : ''}>unit</option>
+          ${opts}
+        </select>
+      `;
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const lmsContext = {
+      gameCode: (urlParams.get('gameCode') || 'T2_NovW3_M514a').trim(),
+      displayCode: (urlParams.get('displayCode') || 'M514').trim(),
+      shortCode: (urlParams.get('shortCode') || urlParams.get('studentId') || '5B15').trim().toUpperCase(),
+      studentId: (urlParams.get('studentId') || urlParams.get('shortCode') || 'GUEST').trim().toUpperCase(),
+      dbStuId: (urlParams.get('dbStuId') || urlParams.get('studentId') || 'GUEST').trim().toUpperCase(),
+      name: (urlParams.get('name') || 'Student').trim(),
+      school: (urlParams.get('school') || 'PUPS Anjalam Melur').trim(),
+      whatsapp: (urlParams.get('whatsapp') || '').trim(),
+      trialId: (urlParams.get('trialId') || '1').trim()
+    };
+
+    const LEVEL1_POOL = [
+      { id: 'c25',  cm: 25,  whole: '',  num: '1', den: '4' },
+      { id: 'c50',  cm: 50,  whole: '',  num: '1', den: '2' },
+      { id: 'c75',  cm: 75,  whole: '',  num: '3', den: '4' },
+      { id: 'c100', cm: 100, whole: '1', num: '',  den: ''  },
+      { id: 'c125', cm: 125, whole: '1', num: '1', den: '4' },
+      { id: 'c150', cm: 150, whole: '1', num: '1', den: '2' },
+      { id: 'c175', cm: 175, whole: '1', num: '3', den: '4' },
+      { id: 'c200', cm: 200, whole: '2', num: '',  den: ''  },
+      { id: 'c225', cm: 225, whole: '2', num: '1', den: '4' },
+      { id: 'c250', cm: 250, whole: '2', num: '1', den: '2' },
+      { id: 'c275', cm: 275, whole: '2', num: '3', den: '4' },
+      { id: 'c300', cm: 300, whole: '3', num: '',  den: ''  }
+    ];
+
+    const PLACE_PAIRS = [
+      { left: 'Pon Nagar',      right: 'Koodal Nagar',   leftBorder: '#c026d3', rightBorder: '#ec4899' },
+      { left: 'Pasumai Nagar',  right: 'Thendral Nagar', leftBorder: '#4d7c0f', rightBorder: '#7e22ce' },
+      { left: 'Valar Nagar',    right: 'Anbu Nagar',     leftBorder: '#ca8a04', rightBorder: '#0284c7' },
+      { left: 'Muthu Nagar',    right: 'Pothigai Nagar', leftBorder: '#f43f5e', rightBorder: '#f97316' },
+      { left: 'Kaveri Nagar',   right: 'Mullai Nagar',   leftBorder: '#0d9488', rightBorder: '#6366f1' },
+      { left: 'Marutham Nagar', right: 'Kurinji Nagar',  leftBorder: '#16a34a', rightBorder: '#db2777' }
+    ];
+
+    const LEVEL2_DIST_POOL = [
+      { whole: 1, num: 1, den: 2, km: 1, m: 500 },
+      { whole: 1, num: 1, den: 4, km: 1, m: 250 },
+      { whole: 2, num: 3, den: 4, km: 2, m: 750 },
+      { whole: 3, num: 1, den: 2, km: 3, m: 500 },
+      { whole: 2, num: 1, den: 4, km: 2, m: 250 },
+      { whole: 3, num: 3, den: 4, km: 3, m: 750 },
+      { whole: 4, num: 1, den: 2, km: 4, m: 500 },
+      { whole: 4, num: 1, den: 4, km: 4, m: 250 },
+      { whole: 1, num: 3, den: 4, km: 1, m: 750 },
+      { whole: 5, num: 1, den: 2, km: 5, m: 500 },
+      { whole: 2, num: 1, den: 2, km: 2, m: 500 },
+      { whole: 4, num: 3, den: 4, km: 4, m: 750 }
+    ];
+
+    const LEVEL3_POOL = [
+      { label: '1 m. 50 c.m.',   unit: 'm',  whole: 1, num: 1, den: 2 },
+      { label: '2 m. 25 c.m.',   unit: 'm',  whole: 2, num: 1, den: 4 },
+      { label: '3 m. 75 c.m.',   unit: 'm',  whole: 3, num: 3, den: 4 },
+      { label: '4 m. 50 c.m.',   unit: 'm',  whole: 4, num: 1, den: 2 },
+      { label: '5 k.m. 750 m.',  unit: 'km', whole: 5, num: 3, den: 4 },
+      { label: '7 k.m. 500 m.',  unit: 'km', whole: 7, num: 1, den: 2 },
+      { label: '9 k.m. 250 m.',  unit: 'km', whole: 9, num: 1, den: 4 },
+      { label: '6 k.m. 250 m.',  unit: 'km', whole: 6, num: 1, den: 4 },
+      { label: '8 k.m. 750 m.',  unit: 'km', whole: 8, num: 3, den: 4 },
+      { label: '4 k.m. 500 m.',  unit: 'km', whole: 4, num: 1, den: 2 },
+      { label: '6 m. 25 c.m.',   unit: 'm',  whole: 6, num: 1, den: 4 },
+      { label: '8 m. 75 c.m.',   unit: 'm',  whole: 8, num: 3, den: 4 }
+    ];
+
+    const L3_BUCKET_COLORS = ['#f59e0b', '#f87171', '#ef4444', '#84cc16', '#c084fc', '#60a5fa'];
+
+    const LEVEL4_STORY_THEMES = [
+      { traveller: 'Karthik',    possPron: 'his', subjPron: 'he',  place1: "uncle's house",  place2: "aunt's house",   destination: 'a waterfall' },
+      { traveller: 'Senthamizh', possPron: 'his', subjPron: 'he',  place1: "grandpa's farm", place2: "cousin's house", destination: 'the river bridge' },
+      { traveller: 'Kavitha',    possPron: 'her', subjPron: 'she', place1: "teacher's home", place2: 'the library',    destination: 'the hill park' },
+      { traveller: 'Thamarai',   possPron: 'her', subjPron: 'she', place1: "friend's house", place2: 'the temple',     destination: 'the lake park' },
+      { traveller: 'Bharathi',   possPron: 'her', subjPron: 'she', place1: "aunt's house",   place2: "uncle's farm",   destination: 'the botanical garden' },
+      { traveller: 'Sundaram',   possPron: 'his', subjPron: 'he',  place1: "cousin's home",  place2: 'the museum',     destination: 'the dam view point' }
+    ];
+
+    const LEVEL4_VEHICLE_POOL = [
+      { id: 'bicycle',    label: 'Bicycle',    whole: '',  num: '1', den: '4', km: 0, m: 250, givenInTable: true  },
+      { id: 'car',        label: 'Car',        whole: '3', num: '',  den: '',  km: 3, m: 0,   givenInTable: false },
+      { id: 'motorcycle', label: 'Motorcycle', whole: '2', num: '1', den: '2', km: 2, m: 500, givenInTable: false },
+      { id: 'scooter',    label: 'Scooter',    whole: '1', num: '3', den: '4', km: 1, m: 750, givenInTable: false },
+      { id: 'van',        label: 'Van',        whole: '4', num: '1', den: '4', km: 4, m: 250, givenInTable: false },
+      { id: 'bus',        label: 'Bus',        whole: '6', num: '3', den: '4', km: 6, m: 750, givenInTable: false }
+    ];
+
+    function renderVehicleIconSVG(vehicleId) {
+      if (vehicleId === 'bicycle') {
+        return `<svg class="w-14 h-9 mx-auto block" viewBox="0 0 96 60" fill="none" aria-label="Bicycle"><circle cx="20" cy="42" r="13" stroke="#1e293b" stroke-width="3.2" fill="#f8fafc" /><circle cx="76" cy="42" r="13" stroke="#1e293b" stroke-width="3.2" fill="#f8fafc" /><path d="M 20 42 L 42 42 L 58 21 L 34 21 Z" stroke="#dc2626" stroke-width="3.4" stroke-linejoin="round" /><path d="M 42 42 L 32 16 M 58 21 L 76 42 M 58 21 L 54 11 H 63" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><rect x="25" y="14" width="13" height="4" rx="2" fill="#0f172a" /></svg>`;
+      }
+      if (vehicleId === 'car') {
+        return `<svg class="w-14 h-9 mx-auto block" viewBox="0 0 96 60" fill="none" aria-label="Car"><path d="M 16 38 L 22 21 Q 24 17 29 17 H 64 Q 69 17 72 22 L 82 36 Q 85 38 85 43 V 46 H 12 V 42 Q 12 39 16 38 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5" stroke-linejoin="round" /><path d="M 27 21 H 45 V 32 H 23 Z" fill="#bae6fd" stroke="#1e293b" stroke-width="1.8" /><path d="M 49 21 H 63 L 71 32 H 49 Z" fill="#bae6fd" stroke="#1e293b" stroke-width="1.8" /><circle cx="27" cy="46" r="8" fill="#1e293b" stroke="#cbd5e1" stroke-width="2.5" /><circle cx="70" cy="46" r="8" fill="#1e293b" stroke="#cbd5e1" stroke-width="2.5" /></svg>`;
+      }
+      if (vehicleId === 'motorcycle') {
+        return `<svg class="w-14 h-9 mx-auto block" viewBox="0 0 96 60" fill="none" aria-label="Motorcycle"><circle cx="21" cy="43" r="12" stroke="#1e293b" stroke-width="3.2" fill="#f1f5f9" /><circle cx="76" cy="43" r="12" stroke="#1e293b" stroke-width="3.2" fill="#f1f5f9" /><path d="M 21 43 L 44 37 L 62 21 L 76 43" stroke="#334155" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M 32 31 H 53 L 64 24 L 54 36 H 38 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.2" stroke-linejoin="round" /><path d="M 58 21 L 53 12 H 60" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round" /></svg>`;
+      }
+      if (vehicleId === 'scooter') {
+        return `<svg class="w-14 h-9 mx-auto block" viewBox="0 0 96 60" fill="none" aria-label="Scooter"><circle cx="22" cy="44" r="10" stroke="#1e293b" stroke-width="3" fill="#f8fafc" /><circle cx="74" cy="44" r="10" stroke="#1e293b" stroke-width="3" fill="#f8fafc" /><path d="M 22 44 H 56 L 64 20 L 55 13 H 64" stroke="#0284c7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M 34 38 L 42 25 H 58 L 56 38 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="2.2" /></svg>`;
+      }
+      if (vehicleId === 'van') {
+        return `<svg class="w-14 h-9 mx-auto block" viewBox="0 0 96 60" fill="none" aria-label="Van"><path d="M 14 16 H 66 Q 72 16 75 23 L 84 35 V 46 H 14 Z" fill="#f59e0b" stroke="#78350f" stroke-width="2.5" stroke-linejoin="round" /><rect x="20" y="21" width="15" height="11" rx="2" fill="#fef3c7" stroke="#1e293b" stroke-width="1.6" /><rect x="39" y="21" width="15" height="11" rx="2" fill="#fef3c7" stroke="#1e293b" stroke-width="1.6" /><path d="M 58 21 H 66 L 73 32 H 58 Z" fill="#bae6fd" stroke="#1e293b" stroke-width="1.6" /><circle cx="28" cy="46" r="8" fill="#1e293b" stroke="#e2e8f0" stroke-width="2.5" /><circle cx="70" cy="46" r="8" fill="#1e293b" stroke="#e2e8f0" stroke-width="2.5" /></svg>`;
+      }
+      return `<svg class="w-14 h-9 mx-auto block" viewBox="0 0 96 60" fill="none" aria-label="Bus"><rect x="13" y="14" width="70" height="31" rx="6" fill="#16a34a" stroke="#14532d" stroke-width="2.5" /><rect x="19" y="20" width="12" height="11" rx="2" fill="#dcfce7" stroke="#1e293b" stroke-width="1.5" /><rect x="35" y="20" width="12" height="11" rx="2" fill="#dcfce7" stroke="#1e293b" stroke-width="1.5" /><rect x="51" y="20" width="12" height="11" rx="2" fill="#dcfce7" stroke="#1e293b" stroke-width="1.5" /><rect x="67" y="20" width="11" height="11" rx="2" fill="#bae6fd" stroke="#1e293b" stroke-width="1.5" /><circle cx="28" cy="46" r="8" fill="#1e293b" stroke="#e2e8f0" stroke-width="2.5" /><circle cx="70" cy="46" r="8" fill="#1e293b" stroke="#e2e8f0" stroke-width="2.5" /></svg>`;
+    }
+
+    const LEVEL5_MATCH_ITEMS = [
+      { id: 'yam',         name: 'Elephant Yam',        whole: '1', num: '',  den: '',  grams: 1000, weights: ['1 k.g.'] },
+      { id: 'chayote',     name: 'Chayote (Chow Chow)', whole: '',  num: '1', den: '4', grams: 250,  weights: ['200 g.', '50 g.'] },
+      { id: 'cabbage',     name: 'Cabbage',             whole: '',  num: '1', den: '2', grams: 500,  weights: ['500 g.'] },
+      { id: 'cauliflower', name: 'Cauliflower',         whole: '',  num: '3', den: '4', grams: 750,  weights: ['500 g.', '200 g.', '50 g.'] }
+    ];
+
+    function renderVegetableSVG(vegId) {
+      if (vegId === 'yam') {
+        return `<svg class="w-16 h-12 mx-auto block" viewBox="0 0 96 68" fill="none" aria-label="Elephant Yam"><ellipse cx="48" cy="36" rx="34" ry="24" fill="#854d0e" stroke="#422006" stroke-width="2.5" /><ellipse cx="48" cy="31" rx="22" ry="12" fill="#a16207" /><ellipse cx="48" cy="31" rx="11" ry="6" fill="#5c2d0c" /><circle cx="28" cy="42" r="2.2" fill="#422006" /><circle cx="67" cy="40" r="2.2" fill="#422006" /><circle cx="48" cy="49" r="2" fill="#422006" /></svg>`;
+      }
+      if (vegId === 'chayote') {
+        return `<svg class="w-16 h-12 mx-auto block" viewBox="0 0 96 68" fill="none" aria-label="Chayote"><path d="M 18 35 C 18 19, 44 15, 68 21 C 80 24, 83 31, 82 36 C 81 43, 74 49, 60 51 C 38 54, 18 49, 18 35 Z" fill="#bef264" stroke="#4d7c0f" stroke-width="2.5" /><path d="M 24 31 C 40 27, 58 28, 76 32" stroke="#84cc16" stroke-width="2" stroke-linecap="round" /><path d="M 24 40 C 42 43, 58 42, 74 39" stroke="#84cc16" stroke-width="2" stroke-linecap="round" /></svg>`;
+      }
+      if (vegId === 'cabbage') {
+        return `<svg class="w-16 h-12 mx-auto block" viewBox="0 0 96 68" fill="none" aria-label="Cabbage"><circle cx="48" cy="35" r="25" fill="#86efac" stroke="#15803d" stroke-width="2.5" /><path d="M 32 22 C 42 15, 58 18, 64 30 C 56 38, 39 39, 31 31" stroke="#22c55e" stroke-width="2.2" fill="#bbf7d0" /><path d="M 25 38 C 32 49, 55 54, 69 42" stroke="#16a34a" stroke-width="2.2" fill="none" /></svg>`;
+      }
+      return `<svg class="w-16 h-12 mx-auto block" viewBox="0 0 96 68" fill="none" aria-label="Cauliflower"><path d="M 22 42 C 18 52, 34 60, 48 58 C 62 60, 78 52, 74 42" fill="#22c55e" stroke="#15803d" stroke-width="2.3" /><circle cx="34" cy="33" r="13" fill="#fefce8" stroke="#cbd5e1" stroke-width="2" /><circle cx="62" cy="33" r="13" fill="#fefce8" stroke="#cbd5e1" stroke-width="2" /><circle cx="48" cy="24" r="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" /><circle cx="48" cy="37" r="13" fill="#fef9c3" stroke="#cbd5e1" stroke-width="1.8" /></svg>`;
+    }
+
+    function render3DWeightStoneSVG(label, sizeClass, scaleFactor = 1.25) {
+      const uid = 'w3d_' + Math.random().toString(36).slice(2, 8);
+      return `
+        <div class="inline-flex items-center justify-center bg-black rounded-lg p-0.5" style="transform: scale(${scaleFactor}); transform-origin: center;">
+          <svg class="${sizeClass} mx-auto block bg-black rounded-md" viewBox="0 0 88 76" fill="none" aria-label="${label}">
+            <defs>
+              <linearGradient id="${uid}_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#94a3b8" />
+                <stop offset="50%" stop-color="#475569" />
+                <stop offset="100%" stop-color="#1e293b" />
+              </linearGradient>
+              <linearGradient id="${uid}_inner" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#09090b" />
+                <stop offset="55%" stop-color="#000000" />
+                <stop offset="100%" stop-color="#000000" />
+              </linearGradient>
+            </defs>
+            <polygon points="24,12 64,12 83,41 64,71 24,71 5,41" fill="#000000" />
+            <polygon points="24,5 64,5 83,35 64,65 24,65 5,35" fill="url(#${uid}_rim)" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" />
+            <polyline points="8,34 25,7 63,7 80,34" fill="none" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round" opacity="0.75" />
+            <polygon points="27,12 61,12 75,35 61,58 27,58 13,35" fill="url(#${uid}_inner)" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+            <text x="44" y="40" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="14" letter-spacing="0.2">${label}</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    const LEVEL6_WEIGHT_LIST = [
+      { id: '2kg',  label: '2 k.g.', grams: 2000, sizeClass: 'w-12 h-10 sm:w-13 sm:h-11' },
+      { id: '1kg',  label: '1 k.g.', grams: 1000, sizeClass: 'w-11 h-9 sm:w-12 sm:h-10'  },
+      { id: '500g', label: '500 g.', grams: 500,  sizeClass: 'w-10 h-9 sm:w-11 sm:h-9'   },
+      { id: '200g', label: '200 g.', grams: 200,  sizeClass: 'w-10 h-8 sm:w-10 sm:h-9'   },
+      { id: '100g', label: '100 g.', grams: 100,  sizeClass: 'w-9 h-8 sm:w-10 sm:h-8'    },
+      { id: '50g',  label: '50 g.',  grams: 50,   sizeClass: 'w-9 h-7 sm:w-9 sm:h-8'     }
+    ];
+
+    function renderHexWeightSVG(label) {
+      const matchedSpec = LEVEL6_WEIGHT_LIST.find(w => w.label === label);
+      const sizeClass = matchedSpec ? matchedSpec.sizeClass : 'w-11 h-9 sm:w-12 sm:h-10';
+      return render3DWeightStoneSVG(label, sizeClass, 1.25);
+    }
+
+    const LEVEL6_POOL = [
+      { id: 'apples',   name: 'Apples Basket',   whole: '3', num: '3', den: '4', kg: 3, g: 750, reqWeights: ['2kg', '1kg', '500g', '200g', '50g'] },
+      { id: 'oranges',  name: 'Oranges Basket',  whole: '2', num: '1', den: '4', kg: 2, g: 250, reqWeights: ['2kg', '200g', '50g'] },
+      { id: 'mangoes',  name: 'Mangoes Basket',  whole: '1', num: '3', den: '4', kg: 1, g: 750, reqWeights: ['1kg', '500g', '200g', '50g'] },
+      { id: 'tomatoes', name: 'Tomatoes Basket', whole: '2', num: '1', den: '2', kg: 2, g: 500, reqWeights: ['2kg', '500g'] },
+      { id: 'guavas',   name: 'Guavas Basket',   whole: '3', num: '1', den: '2', kg: 3, g: 500, reqWeights: ['2kg', '1kg', '500g'] },
+      { id: 'lemons',   name: 'Lemons Basket',   whole: '1', num: '1', den: '4', kg: 1, g: 250, reqWeights: ['1kg', '200g', '50g'] },
+      { id: 'bananas',  name: 'Bananas Basket',  whole: '3', num: '1', den: '4', kg: 3, g: 250, reqWeights: ['2kg', '1kg', '200g', '50g'] },
+      { id: 'potatoes', name: 'Potatoes Basket', whole: '2', num: '3', den: '4', kg: 2, g: 750, reqWeights: ['2kg', '500g', '200g', '50g'] }
+    ];
+
+    function renderBasketSVG(itemId) {
+      const fruitColors = {
+        apples:   ['#dc2626', '#ef4444', '#b91c1c'],
+        oranges:  ['#f97316', '#fb923c', '#ea580c'],
+        mangoes:  ['#facc15', '#eab308', '#f59e0b'],
+        tomatoes: ['#ef4444', '#dc2626', '#f87171'],
+        guavas:   ['#4ade80', '#22c55e', '#86efac'],
+        lemons:   ['#fde047', '#facc15', '#fef08a'],
+        bananas:  ['#fde047', '#eab308', '#fef08a'],
+        potatoes: ['#d97706', '#b45309', '#f59e0b']
+      };
+      const [c1, c2, c3] = fruitColors[itemId] || fruitColors.apples;
+      return `
+        <svg class="w-16 h-11 mx-auto block" viewBox="0 0 120 78" fill="none" aria-label="${itemId}">
+          <circle cx="38" cy="27" r="11" fill="${c1}" stroke="#7f1d1d" stroke-width="1.5" />
+          <circle cx="56" cy="22" r="12" fill="${c2}" stroke="#7f1d1d" stroke-width="1.5" />
+          <circle cx="76" cy="25" r="11" fill="${c1}" stroke="#7f1d1d" stroke-width="1.5" />
+          <circle cx="46" cy="34" r="11" fill="${c3}" stroke="#7f1d1d" stroke-width="1.5" />
+          <circle cx="66" cy="33" r="11" fill="${c2}" stroke="#7f1d1d" stroke-width="1.5" />
+          <circle cx="85" cy="34" r="10" fill="${c3}" stroke="#7f1d1d" stroke-width="1.5" />
+          <path d="M 18 38 H 102 L 90 68 Q 88 72 82 72 H 38 Q 32 72 30 68 Z" fill="#d97706" stroke="#78350f" stroke-width="2.5" stroke-linejoin="round" />
+          <rect x="15" y="35" width="90" height="7" rx="3.5" fill="#b45309" stroke="#78350f" stroke-width="2" />
+          <path d="M 24 50 H 96 M 27 60 H 93" stroke="#92400e" stroke-width="2" />
+          <path d="M 40 42 L 44 71 M 60 42 V 71 M 80 42 L 76 71" stroke="#92400e" stroke-width="2" />
+        </svg>
+      `;
+    }
+
+    function renderL6HexWeightSVG(wObj) {
+      return render3DWeightStoneSVG(wObj.label, wObj.sizeClass, 1.25);
+    }
+
+    const LEVEL7_CHILD_NAMES = ['Naveen', 'Kavya', 'Arjun', 'Divya', 'Karthik', 'Meenakshi'];
+
+    const LEVEL7_VEG_POOL = [
+      { name: 'Garlic',       kg: 1, g: 250, whole: 1, num: 1, den: 4 },
+      { name: 'Potatoes',     kg: 2, g: 500, whole: 2, num: 1, den: 2 },
+      { name: 'Onions',       kg: 3, g: 250, whole: 3, num: 1, den: 4 },
+      { name: "Lady's finger",kg: 0, g: 750, whole: 0, num: 3, den: 4 },
+      { name: 'Beans',        kg: 1, g: 500, whole: 1, num: 1, den: 2 },
+      { name: 'Brinjal',      kg: 2, g: 250, whole: 2, num: 1, den: 4 },
+      { name: 'Tomatoes',     kg: 4, g: 750, whole: 4, num: 3, den: 4 },
+      { name: 'Chillies',     kg: 0, g: 250, whole: 0, num: 1, den: 4 },
+      { name: 'Carrots',      kg: 1, g: 750, whole: 1, num: 3, den: 4 },
+      { name: 'Beetroot',     kg: 2, g: 750, whole: 2, num: 3, den: 4 },
+      { name: 'Drumstick',    kg: 0, g: 500, whole: 0, num: 1, den: 2 },
+      { name: 'Radish',       kg: 3, g: 500, whole: 3, num: 1, den: 2 }
+    ];
+
+    const LEVEL8_SCALE_ITEMS = [
+      { id: 'papaya', name: 'papaya', stones: ['1 k.g.', '200 g.', '50 g.'], whole: 1, num: 1, den: 4, color1: '#fb923c', color2: '#facc15', stroke: '#c2410c' },
+      { id: 'pineapple', name: 'pineapple', stones: ['1 k.g.', '500 g.'], whole: 1, num: 1, den: 2, color1: '#eab308', color2: '#facc15', stroke: '#854d0e' },
+      { id: 'pumpkin', name: 'pumpkin', stones: ['1 k.g.', '500 g.', '200 g.', '50 g.'], whole: 1, num: 3, den: 4, color1: '#f97316', color2: '#fb923c', stroke: '#9a3412' },
+      { id: 'watermelon', name: 'watermelon', stones: ['2 k.g.', '500 g.'], whole: 2, num: 1, den: 2, color1: '#16a34a', color2: '#4ade80', stroke: '#14532d' },
+      { id: 'jackfruit', name: 'jackfruit', stones: ['2 k.g.', '200 g.', '50 g.'], whole: 2, num: 1, den: 4, color1: '#84cc16', color2: '#bef264', stroke: '#3f6212' },
+      { id: 'muskmelon', name: 'muskmelon', stones: ['1 k.g.'], whole: 1, num: 0, den: 0, color1: '#f59e0b', color2: '#fde047', stroke: '#92400e' }
+    ];
+
+    function renderScaleProduceSVG(item) {
+      return `
+        <svg class="w-11 h-9 inline-block align-middle" viewBox="0 0 80 60" fill="none" aria-label="${item.name}">
+          <ellipse cx="40" cy="33" rx="27" ry="17" fill="${item.color1}" stroke="${item.stroke}" stroke-width="2.5" />
+          <ellipse cx="40" cy="30" rx="17" ry="9" fill="${item.color2}" opacity="0.65" />
+          <path d="M 65 30 Q 74 26 76 31 Q 72 36 65 35" fill="${item.color1}" stroke="${item.stroke}" stroke-width="2" />
+        </svg>
+      `;
+    }
+
+    function renderBalanceScaleSVG(scaleItem) {
+      const stonesHTML = scaleItem.stones
+        .map(stLabel => `<div class="scale-stone-wrap">${renderHexWeightSVG(stLabel)}</div>`)
+        .join('');
+
+      return `
+        <div class="relative w-full max-w-[360px] mx-auto pt-1 pb-2 select-none">
+          <svg class="w-full h-24 block" viewBox="0 0 360 115" fill="none" aria-label="Balance scale">
+            <line x1="180" y1="12" x2="180" y2="104" stroke="#ca8a04" stroke-width="6" stroke-linecap="round" />
+            <ellipse cx="180" cy="105" rx="44" ry="7" fill="#eab308" stroke="#854d0e" stroke-width="2.2" />
+            <path d="M 74 34 Q 180 18 286 34" stroke="#eab308" stroke-width="6" stroke-linecap="round" fill="none" />
+            <circle cx="180" cy="24" r="6" fill="#fef08a" stroke="#854d0e" stroke-width="2" />
+            <line x1="76" y1="34" x2="40" y2="78" stroke="#d97706" stroke-width="1.8" />
+            <line x1="76" y1="34" x2="112" y2="78" stroke="#d97706" stroke-width="1.8" />
+            <line x1="76" y1="34" x2="76" y2="78" stroke="#b45309" stroke-width="1.5" />
+            <line x1="284" y1="34" x2="248" y2="78" stroke="#d97706" stroke-width="1.8" />
+            <line x1="284" y1="34" x2="320" y2="78" stroke="#d97706" stroke-width="1.8" />
+            <line x1="284" y1="34" x2="284" y2="78" stroke="#b45309" stroke-width="1.5" />
+            <path d="M 34 78 Q 76 92 118 78 Z" fill="#facc15" stroke="#854d0e" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M 242 78 Q 284 92 326 78 Z" fill="#facc15" stroke="#854d0e" stroke-width="2.2" stroke-linejoin="round" />
+          </svg>
+          <div class="flex items-center justify-center gap-1.5 -mt-12 pl-2 pr-36 pointer-events-none">
+            ${stonesHTML}
+          </div>
+          <div class="flex items-center justify-center -mt-9 pl-40 pr-2 pointer-events-none">
+            ${renderScaleProduceSVG(scaleItem)}
+          </div>
+        </div>
+      `;
+    }
+
+    const LEVEL8_Q2_POOL = [
+      {
+        correctId: 'b_200_50',
+        choices: [
+          { id: 'a_500_34', stones: ['500 g.'],             frac: { whole: '', num: 3, den: 4 }, unit: 'k.g.' },
+          { id: 'b_200_50', stones: ['200 g.', '50 g.'],   frac: { whole: '', num: 1, den: 2 }, unit: 'k.g.' },
+          { id: 'c_500_200',stones: ['500 g.', '200 g.'],  frac: { whole: '', num: 1, den: 4 }, unit: 'k.g.' },
+          { id: 'd_200_50q',stones: ['200 g.', '50 g.'],   frac: { whole: '', num: 1, den: 4 }, unit: 'k.g.' }
+        ]
+      },
+      {
+        correctId: 'a_500_12',
+        choices: [
+          { id: 'a_500_12', stones: ['500 g.'],            frac: { whole: '', num: 1, den: 2 }, unit: 'k.g.' },
+          { id: 'b_200_34', stones: ['200 g.', '50 g.'],   frac: { whole: '', num: 3, den: 4 }, unit: 'k.g.' },
+          { id: 'c_500_14', stones: ['500 g.', '200 g.'],  frac: { whole: '', num: 1, den: 4 }, unit: 'k.g.' },
+          { id: 'd_200_12', stones: ['200 g.'],            frac: { whole: '', num: 1, den: 2 }, unit: 'k.g.' }
+        ]
+      },
+      {
+        correctId: 'c_500_200_50',
+        choices: [
+          { id: 'a_500_14',     stones: ['500 g.'],               frac: { whole: '', num: 1, den: 4 }, unit: 'k.g.' },
+          { id: 'b_200_12',     stones: ['200 g.'],               frac: { whole: '', num: 1, den: 2 }, unit: 'k.g.' },
+          { id: 'c_500_200_50', stones: ['500 g.', '200 g.', '50 g.'], frac: { whole: '', num: 3, den: 4 }, unit: 'k.g.' },
+          { id: 'd_200_50_34',  stones: ['200 g.', '50 g.'],      frac: { whole: '', num: 3, den: 4 }, unit: 'k.g.' }
+        ]
+      }
+    ];
+
+    const LEVEL8_Q3_POOL = [
+      { name: 'Arun',    mornL: 1, mornMl: 0, eveFrac: { whole: '', num: 1, den: 2 }, eveMl: 500, totalL: 1, totalMl: 500 },
+      { name: 'Priya',   mornL: 1, mornMl: 0, eveFrac: { whole: '', num: 1, den: 4 }, eveMl: 250, totalL: 1, totalMl: 250 },
+      { name: 'Senthil', mornL: 1, mornMl: 0, eveFrac: { whole: '', num: 3, den: 4 }, eveMl: 750, totalL: 1, totalMl: 750 },
+      { name: 'Meena',   mornL: 2, mornMl: 0, eveFrac: { whole: '', num: 1, den: 2 }, eveMl: 500, totalL: 2, totalMl: 500 }
+    ];
+
+    const LEVEL8_Q4_POOL = [
+      { capL: 10, capMl: 750, frac: { whole: 10, num: 3, den: 4 }, unit: 'ℓ' },
+      { capL: 10, capMl: 500, frac: { whole: 10, num: 1, den: 2 }, unit: 'ℓ' },
+      { capL: 8,  capMl: 250, frac: { whole: 8,  num: 1, den: 4 }, unit: 'ℓ' },
+      { capL: 6,  capMl: 750, frac: { whole: 6,  num: 3, den: 4 }, unit: 'ℓ' }
+    ];
+
+    function buildLevel8Questions() {
+      const chosenScale = LEVEL8_SCALE_ITEMS[Math.floor(Math.random() * LEVEL8_SCALE_ITEMS.length)];
+      const q1Correct = {
+        id: 'q1_ans',
+        frac: {
+          whole: chosenScale.whole > 0 ? chosenScale.whole : '',
+          num: chosenScale.num > 0 ? chosenScale.num : '',
+          den: chosenScale.den > 0 ? chosenScale.den : ''
+        },
+        unit: 'k.g.'
+      };
+      const q1Distractors = [
+        { id: 'q1_d1', frac: { whole: 1, num: '', den: '' }, unit: 'k.g.' },
+        { id: 'q1_d2', frac: { whole: 1, num: 1, den: 4 }, unit: 'k.g.' },
+        { id: 'q1_d3', frac: { whole: 1, num: 1, den: 2 }, unit: 'k.g.' },
+        { id: 'q1_d4', frac: { whole: 1, num: 3, den: 4 }, unit: 'k.g.' },
+        { id: 'q1_d5', frac: { whole: 2, num: 1, den: 2 }, unit: 'k.g.' }
+      ].filter(d => !(
+        String(d.frac.whole) === String(q1Correct.frac.whole) &&
+        String(d.frac.num) === String(q1Correct.frac.num) &&
+        String(d.frac.den) === String(q1Correct.frac.den)
+      ));
+      const q1Options = shuffleArray([q1Correct, ...shuffleArray(q1Distractors).slice(0, 3)]);
+
+      const q2Template = LEVEL8_Q2_POOL[Math.floor(Math.random() * LEVEL8_Q2_POOL.length)];
+      const q2Options = shuffleArray(q2Template.choices);
+
+      const q3Data = LEVEL8_Q3_POOL[Math.floor(Math.random() * LEVEL8_Q3_POOL.length)];
+      const q3CorrectId = 'q3_ans';
+      const q3Options = shuffleArray([
+        { id: 'q3_ans', text: '1000 mℓ' },
+        { id: 'q3_b',   text: `${q3Data.totalL} ℓ 250 mℓ` },
+        { id: 'q3_c',   text: `${q3Data.totalL} ℓ 500 mℓ` },
+        { id: 'q3_d',   text: `${q3Data.totalL} ℓ 750 mℓ` }
+      ]).map((opt, i) => {
+        const expected = `${q3Data.totalL} ℓ ${q3Data.totalMl} mℓ`;
+        if (opt.text === expected && opt.id !== q3CorrectId) {
+          return { ...opt, text: `${q3Data.totalL} ℓ 250 mℓ` };
+        }
+        return i === 0 && opt.id === q3CorrectId ? { ...opt, text: expected } : opt;
+      });
+
+      const q4Data = LEVEL8_Q4_POOL[Math.floor(Math.random() * LEVEL8_Q4_POOL.length)];
+      const q4CorrectId = 'q4_ans';
+      const q4Options = shuffleArray([
+        { id: 'q4_ans', frac: { whole: q4Data.capL, num: q4Data.frac.num, den: q4Data.frac.den }, unit: 'ℓ' },
+        { id: 'q4_b',   frac: { whole: q4Data.capL, num: 1, den: 4 }, unit: 'ℓ' },
+        { id: 'q4_c',   frac: { whole: q4Data.capL, num: 1, den: 2 }, unit: 'ℓ' },
+        { id: 'q4_d',   frac: { whole: q4Data.capL, num: 3, den: 4 }, unit: 'ℓ' }
+      ]).map(opt => {
+        if (opt.id !== q4CorrectId && opt.frac.num === q4Data.frac.num && opt.frac.den === q4Data.frac.den) {
+          const altNum = q4Data.frac.num === 1 ? 3 : 1;
+          return { ...opt, frac: { whole: q4Data.capL, num: altNum, den: 4 } };
+        }
+        return opt;
+      });
+
+      return [
+        {
+          numLabel: '1)',
+          type: 'scale',
+          scaleItem: chosenScale,
+          plainText: `What is the weight of the ${chosenScale.name}?`,
+          promptHTML: `${renderScaleProduceSVG(chosenScale)} What is the weight of the ${chosenScale.name}?`,
+          correctId: q1Correct.id,
+          options: q1Options
+        },
+        {
+          numLabel: '2)',
+          type: 'stones',
+          plainText: 'Which one is correct?',
+          promptHTML: 'Which one is correct?',
+          correctId: q2Template.correctId,
+          options: q2Options
+        },
+        {
+          numLabel: '3)',
+          type: 'text',
+          plainText: `If ${q3Data.name}'s family buys ${q3Data.mornL} litre of milk in the morning and ${q3Data.eveFrac.num}/${q3Data.eveFrac.den} litre of milk in the evening, what is the quantity of milk bought in a day?`,
+          promptHTML: `If ${q3Data.name}'s family buys ${q3Data.mornL} litre of milk in the morning and ${renderFractionHTML(q3Data.eveFrac, '', true)} litre of milk in the evening, what is the quantity of milk bought in a day?`,
+          correctId: q3CorrectId,
+          options: q3Options
+        },
+        {
+          numLabel: '4)',
+          type: 'frac_l',
+          plainText: `We can express the capacity of a bucket which is ${q4Data.capL} litre ${q4Data.capMl} millilitre as`,
+          promptHTML: `We can express the capacity of a bucket which is ${q4Data.capL} ℓ ${q4Data.capMl} mℓ as,`,
+          correctId: q4CorrectId,
+          options: q4Options
+        }
+      ];
+    }
+
+    let currentLevel = 1;
+    let currentTrial = 1;
+    let currentRows = [];
+    let currentL4Story = LEVEL4_STORY_THEMES[0];
+    let currentL7ChildName = 'Naveen';
+    let optionTiles = [];
+    let placedAnswers = [null, null, null, null];
+    let l1UnitAnswers = ['', '', '', ''];
+    let l2TypedAnswers = [
+      { km: '', kmUnit: '', m: '', mUnit: '' },
+      { km: '', kmUnit: '', m: '', mUnit: '' },
+      { km: '', kmUnit: '', m: '', mUnit: '' },
+      { km: '', kmUnit: '', m: '', mUnit: '' }
+    ];
+    let l3TypedAnswers = [
+      { whole: '', num: '', den: '', unit: '' },
+      { whole: '', num: '', den: '', unit: '' },
+      { whole: '', num: '', den: '', unit: '' },
+      { whole: '', num: '', den: '', unit: '' },
+      { whole: '', num: '', den: '', unit: '' },
+      { whole: '', num: '', den: '', unit: '' }
+    ];
+    let l4TypedAnswers = [
+      { col2Unit: '', km: '', kmUnit: '', m: '', mUnit: '' },
+      { col2Unit: '', km: '', kmUnit: '', m: '', mUnit: '' },
+      { col2Unit: '', km: '', kmUnit: '', m: '', mUnit: '' }
+    ];
+    let l5LeftItems = [];
+    let l5MidItems = [];
+    let l5RightItems = [];
+    let l5LeftToMid = {};
+    let l5MidToRight = {};
+    let l5SelectedNode = null;
+    let l6TypedAnswers = [
+      { checked: [], kg: '', kgUnit: '', g: '', gUnit: '' },
+      { checked: [], kg: '', kgUnit: '', g: '', gUnit: '' },
+      { checked: [], kg: '', kgUnit: '', g: '', gUnit: '' },
+      { checked: [], kg: '', kgUnit: '', g: '', gUnit: '' },
+      { checked: [], kg: '', kgUnit: '', g: '', gUnit: '' }
+    ];
+    let l7TypedAnswers = Array.from({ length: 7 }, () => ({ whole: '', num: '', den: '', unit: '' }));
+    let l8SelectedAnswers = [null, null, null, null];
+
+    let selectedOptionId = null;
+    let draggedOptionId = null;
+    let draggedFromSlotIndex = null;
+    let levelCompleted = false;
+
+    // Student Q&A Voice Recording State
+    let qaMediaRecorder = null;
+    let qaChunks = [];
+    let qaRecordedBlob = null;
+    let qaRecSeconds = 0;
+    let qaRecInterval = null;
+    let lastUploadedAudioUrl = "";
+
+    function formatRecTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    async function startQaRecording() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        document.getElementById("qaUploadStatus").textContent = "Microphone not supported on this browser.";
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mimeCandidates = [
+          "audio/webm;codecs=opus",
+          "audio/ogg;codecs=opus",
+          "audio/webm",
+          "audio/mp4"
+        ];
+        const chosenMime = mimeCandidates.find(m => typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported(m)) || "";
+        qaChunks = [];
+        qaRecordedBlob = null;
+        lastUploadedAudioUrl = "";
+
+        qaMediaRecorder = chosenMime
+          ? new MediaRecorder(stream, { mimeType: chosenMime, audioBitsPerSecond: 16000 })
+          : new MediaRecorder(stream, { audioBitsPerSecond: 16000 });
+
+        qaMediaRecorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) qaChunks.push(ev.data);
+        };
+
+        qaMediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          const outMime = qaMediaRecorder.mimeType || chosenMime || "audio/webm";
+          qaRecordedBlob = new Blob(qaChunks, { type: outMime });
+          const audioEl = document.getElementById("qaAudioPreview");
+          audioEl.src = URL.createObjectURL(qaRecordedBlob);
+          audioEl.classList.remove("hidden");
+          const kb = (qaRecordedBlob.size / 1024).toFixed(1);
+          document.getElementById("recUploadBtn").disabled = false;
+          document.getElementById("qaUploadStatus").textContent = `Recorded ${kb} KB (${outMime.split(";")[0]}) — ready to save.`;
+        };
+
+        qaMediaRecorder.start();
+        qaRecSeconds = 0;
+        document.getElementById("recTimerLabel").textContent = "00:00";
+        document.getElementById("recStartBtn").disabled = true;
+        document.getElementById("recStopBtn").disabled = false;
+        document.getElementById("recUploadBtn").disabled = true;
+        document.getElementById("qaUploadStatus").textContent = "Recording student Q&A reply...";
+
+        qaRecInterval = setInterval(() => {
+          qaRecSeconds += 1;
+          document.getElementById("recTimerLabel").textContent = formatRecTime(qaRecSeconds);
+        }, 1000);
+      } catch (err) {
+        document.getElementById("qaUploadStatus").textContent = "Microphone permission denied or unavailable.";
+      }
+    }
+
+    function stopQaRecording() {
+      if (qaRecInterval) {
+        clearInterval(qaRecInterval);
+        qaRecInterval = null;
+      }
+      if (qaMediaRecorder && qaMediaRecorder.state !== "inactive") {
+        qaMediaRecorder.stop();
+      }
+      document.getElementById("recStartBtn").disabled = false;
+      document.getElementById("recStopBtn").disabled = true;
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const res = String(reader.result || "");
+          const commaIdx = res.indexOf(",");
+          resolve(commaIdx >= 0 ? res.slice(commaIdx + 1) : res);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    async function uploadQaRecordingNow(extraPayload = {}) {
+      if (!qaRecordedBlob) return "";
+      document.getElementById("recUploadBtn").disabled = true;
+      document.getElementById("qaUploadStatus").textContent = "Uploading voice to Drive folder...";
+
+      try {
+        const b64 = await blobToBase64(qaRecordedBlob);
+        const trialCode = `L${currentLevel}-T${currentTrial}`;
+        const now = new Date();
+        const body = new URLSearchParams({
+          action: "saveVoiceQA",
+          folderId: AUDIO_DRIVE_FOLDER_ID,
+          gameCode: lmsContext.gameCode,
+          shortCode: lmsContext.shortCode,
+          studentId: lmsContext.studentId,
+          dbStuId: lmsContext.dbStuId,
+          name: lmsContext.name,
+          school: lmsContext.school,
+          level: getLevelTag(currentLevel),
+          trialId: trialCode,
+          trialNumber: String(currentTrial),
+          medium: currentMedium,
+          usedTime: formatSecondsHHMMSS(levelStats[currentLevel].trials[currentTrial].seconds),
+          submittedDate: now.toISOString().slice(0, 10),
+          submittedTime: now.toTimeString().slice(0, 8),
+          audioMime: qaRecordedBlob.type || "audio/webm;codecs=opus",
+          audioBase64: b64,
+          questionSummary: document.getElementById("mainQuestionTitle")?.textContent || "",
+          ...extraPayload
+        });
+
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+          body: body.toString()
+        });
+
+        lastUploadedAudioUrl = AUDIO_DRIVE_FOLDER_URL;
+        document.getElementById("qaUploadStatus").innerHTML =
+          `Saved to <a href="${AUDIO_DRIVE_FOLDER_URL}" target="_blank" class="underline font-extrabold text-indigo-700">Drive Folder ✓</a>`;
+        return lastUploadedAudioUrl;
+      } catch (e) {
+        document.getElementById("recUploadBtn").disabled = false;
+        document.getElementById("qaUploadStatus").textContent = "Upload failed; please retry.";
+        return "";
+      }
+    }
+
+    const LEVEL_MAX_QUESTIONS = { 1: 4, 2: 4, 3: 6, 4: 3, 5: 4, 6: 5, 7: 6, 8: 4 };
+    const TOTAL_MAX_SCORE = 36;
+
+    function createEmptyLevelStats() {
+      const stats = {};
+      for (let lvl = 1; lvl <= 8; lvl++) {
+        stats[lvl] = {
+          total: LEVEL_MAX_QUESTIONS[lvl],
+          trials: {
+            1: { correct: 0, seconds: 0, done: false },
+            2: { correct: 0, seconds: 0, done: false },
+            3: { correct: 0, seconds: 0, done: false }
+          }
+        };
+      }
+      return stats;
+    }
+
+    let levelStats = createEmptyLevelStats();
+    let levelStartTime = Date.now();
+    let timerInterval = null;
+    let autoAdvanceTimeout = null;
+
+    let synth = null;
+    function playSound(type) {
+      try {
+        if (typeof Tone === 'undefined') return;
+        if (!synth) {
+          synth = new Tone.PolySynth(Tone.Synth).toDestination();
+          synth.volume.value = -10;
+        }
+        if (Tone.context.state !== 'running') {
+          Tone.start();
+        }
+        if (type === 'place') synth.triggerAttackRelease('C5', '16n');
+        else if (type === 'remove') synth.triggerAttackRelease('A4', '16n');
+        else if (type === 'success') synth.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '8n');
+        else if (type === 'error') synth.triggerAttackRelease(['E4', 'Eb4'], '8n');
+        else if (type === 'reset') synth.triggerAttackRelease(['G4', 'C5'], '16n');
+      } catch (e) {}
+    }
+
+    function formatSecondsHHMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const hrs = String(Math.floor(s / 3600)).padStart(2, '0');
+      const mins = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+      const secs = String(s % 60).padStart(2, '0');
+      return `${hrs}:${mins}:${secs}`;
+    }
+
+    function getLevelBestCorrect(lvl) {
+      const t = levelStats[lvl].trials;
+      return Math.max(t[1].correct, t[2].correct, t[3].correct);
+    }
+
+    function getLevelTotalSeconds(lvl) {
+      const t = levelStats[lvl].trials;
+      return t[1].seconds + t[2].seconds + t[3].seconds;
+    }
+
+    function getAllLevelsTotalElapsed() {
+      let sum = 0;
+      for (let lvl = 1; lvl <= 8; lvl++) {
+        sum += getLevelTotalSeconds(lvl);
+      }
+      return sum;
+    }
+
+    function startLevelTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      levelStartTime = Date.now();
+      timerInterval = setInterval(() => {
+        if (!levelCompleted) {
+          const elapsed = Math.floor((Date.now() - levelStartTime) / 1000);
+          levelStats[currentLevel].trials[currentTrial].seconds = elapsed;
+          document.getElementById('timerDisplay').textContent = formatSecondsHHMMSS(getAllLevelsTotalElapsed());
+        }
+      }, 1000);
+    }
+
+    function getLevelTag(lvl) {
+      return `Level${lvl}-M05-4.${lvl}`;
+    }
+
+    function getTodayDateStr() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function getDailyTrialStorageKey(lvl, trialNum) {
+      const idPart = (lmsContext.shortCode || lmsContext.studentId || 'GUEST').toUpperCase();
+      return `amelur_t2_done_${getTodayDateStr()}_${lmsContext.gameCode}_${idPart}_L${lvl}_T${trialNum}`;
+    }
+
+    function isTrialAlreadySubmittedToday(lvl, trialNum) {
+      if (lmsContext.studentId === 'GUEST') return false;
+      return localStorage.getItem(getDailyTrialStorageKey(lvl, trialNum)) === '100';
+    }
+
+    function markTrialSubmittedToday(lvl, trialNum) {
+      if (lmsContext.studentId === 'GUEST') return;
+      localStorage.setItem(getDailyTrialStorageKey(lvl, trialNum), '100');
+    }
+
+    function updateHeaderDisplay() {
+      const levelTag = getLevelTag(currentLevel);
+      document.getElementById('gameCodeBadge').textContent = lmsContext.gameCode;
+      document.getElementById('studentInfoBadge').textContent =
+        lmsContext.studentId !== 'GUEST'
+          ? `${lmsContext.gameCode} • ${levelTag} • ${lmsContext.shortCode} (${lmsContext.name})`
+          : `${lmsContext.gameCode} • ${levelTag} • Measurements`;
+      document.getElementById('levelDisplay').textContent = `${levelTag} (${currentLevel}/8)`;
+      document.getElementById('trialBadge').textContent = `Trial ${currentTrial}/3`;
+
+      let totBestCorrect = 0;
+      for (let lvl = 1; lvl <= 8; lvl++) {
+        totBestCorrect += getLevelBestCorrect(lvl);
+      }
+      document.getElementById('scoreCounter').textContent = `Score: ${totBestCorrect}/${TOTAL_MAX_SCORE}`;
+
+      const t2Btn = document.getElementById('trial2Btn');
+      const t3Btn = document.getElementById('trial3Btn');
+      if (t2Btn) {
+        t2Btn.classList.toggle('ring-4', currentTrial === 2);
+        t2Btn.classList.toggle('ring-sky-400', currentTrial === 2);
+      }
+      if (t3Btn) {
+        t3Btn.classList.toggle('ring-4', currentTrial === 3);
+        t3Btn.classList.toggle('ring-purple-400', currentTrial === 3);
+      }
+    }
+
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function renderFractionHTML(item, unitLabel = 'm.', compact = false) {
+      const sizeClass = compact ? 'text-sm sm:text-base' : 'text-lg sm:text-xl';
+      const fracSize = compact ? 'text-xs' : 'text-sm sm:text-base';
+      let html = `<div class="inline-flex items-center justify-center gap-1 text-slate-900 font-extrabold ${sizeClass}">`;
+
+      if (item.whole !== '' && item.whole !== 0 && item.whole !== '0') {
+        html += `<span>${item.whole}</span>`;
+      }
+      if (item.num && item.den) {
+        html += `
+          <span class="frac ${fracSize}">
+            <span class="frac-num">${item.num}</span>
+            <span class="frac-den">${item.den}</span>
+          </span>
+        `;
+      }
+      if (unitLabel) {
+        html += `<span class="text-slate-800 font-bold ml-0.5">${unitLabel}</span>`;
+      }
+      html += `</div>`;
+      return html;
+    }
+
+    function recordTrialSnapshot(lvl, trialNum, earnedCorrect, isDone) {
+      const elapsed = Math.max(1, Math.floor((Date.now() - levelStartTime) / 1000));
+      const tObj = levelStats[lvl].trials[trialNum];
+      tObj.seconds = elapsed;
+      tObj.correct = earnedCorrect;
+      if (isDone) {
+        tObj.done = true;
+      }
+      updateHeaderDisplay();
+    }
+
+    async function syncTrialToGoogleSheet(lvl, trialNum) {
+      if (lmsContext.studentId === 'GUEST') return;
+
+      const tObj = levelStats[lvl].trials[trialNum];
+      const maxQ = levelStats[lvl].total;
+      const pct = Math.round((tObj.correct / maxQ) * 100);
+      const trialScoreStr = `${tObj.correct}/${maxQ}-${pct}%`;
+      const trialTimeStr = formatSecondsHHMMSS(tObj.seconds);
+      const trialCode = `L${lvl}-T${trialNum}`;
+      const now = new Date();
+
+      let totBestCorrect = 0;
+      for (let i = 1; i <= 8; i++) {
+        totBestCorrect += getLevelBestCorrect(i);
+      }
+      const totScoreStr = `${totBestCorrect}/${TOTAL_MAX_SCORE}-${Math.round((totBestCorrect / TOTAL_MAX_SCORE) * 100)}%`;
+
+      let audioB64 = "";
+      let audioMime = "";
+      if (qaRecordedBlob && !lastUploadedAudioUrl) {
+        try {
+          audioB64 = await blobToBase64(qaRecordedBlob);
+          audioMime = qaRecordedBlob.type || "audio/webm;codecs=opus";
+          lastUploadedAudioUrl = AUDIO_DRIVE_FOLDER_URL;
+        } catch (e) {}
+      }
+
+      const payload = {
+        action: 'saveGameData',
+        folderId: AUDIO_DRIVE_FOLDER_ID,
+        gameCode: lmsContext.gameCode,
+        shortCode: lmsContext.shortCode,
+        studentId: lmsContext.studentId,
+        dbStuId: lmsContext.dbStuId,
+        name: lmsContext.name,
+        school: lmsContext.school,
+        whatsapp: lmsContext.whatsapp,
+        level: getLevelTag(lvl),
+        trialId: trialCode,
+        trialNumber: String(trialNum),
+        medium: currentMedium,
+        levelScore: trialScoreStr,
+        usedTime: trialTimeStr,
+        levelTime: trialTimeStr,
+        submittedDate: now.toISOString().slice(0, 10),
+        submittedTime: now.toTimeString().slice(0, 8),
+        totalUsedTime: formatSecondsHHMMSS(getAllLevelsTotalElapsed()),
+        score: totScoreStr,
+        audioBase64: audioB64,
+        audioMime
+      };
+
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+        body: new URLSearchParams(payload).toString()
+      }).catch(() => {});
+    }
+
+    function startTrial(targetTrial, saveCurrentFirst = true) {
+      if (autoAdvanceTimeout) {
+        clearTimeout(autoAdvanceTimeout);
+        autoAdvanceTimeout = null;
+      }
+      playSound('reset');
+      setupLevel(currentLevel, targetTrial);
+    }
+
+    function setupLevel(levelNum, trialNum = 1) {
+      if (autoAdvanceTimeout) {
+        clearTimeout(autoAdvanceTimeout);
+        autoAdvanceTimeout = null;
+      }
+      currentLevel = levelNum;
+      currentTrial = trialNum;
+      levelCompleted = false;
+      placedAnswers = [null, null, null, null];
+      l1UnitAnswers = ['', '', '', ''];
+      l2TypedAnswers = [
+        { km: '', kmUnit: '', m: '', mUnit: '' },
+        { km: '', kmUnit: '', m: '', mUnit: '' },
+        { km: '', kmUnit: '', m: '', mUnit: '' },
+        { km: '', kmUnit: '', m: '', mUnit: '' }
+      ];
+      l3TypedAnswers = Array.from({ length: 6 }, () => ({ whole: '', num: '', den: '', unit: '' }));
+      l4TypedAnswers = Array.from({ length: 3 }, () => ({ col2Unit: '', km: '', kmUnit: '', m: '', mUnit: '' }));
+      l5LeftToMid = {};
+      l5MidToRight = {};
+      l5SelectedNode = null;
+      l6TypedAnswers = Array.from({ length: 5 }, () => ({ checked: [], kg: '', kgUnit: '', g: '', gUnit: '' }));
+      l7TypedAnswers = Array.from({ length: 7 }, () => ({ whole: '', num: '', den: '', unit: '' }));
+      l8SelectedAnswers = [null, null, null, null];
+      selectedOptionId = null;
+      draggedOptionId = null;
+      draggedFromSlotIndex = null;
+
+      document.getElementById('checkBtn').classList.remove('hidden');
+      document.getElementById('clearBtn').classList.remove('hidden');
+      hideFeedback();
+      renderLengthScalesForLevel(currentLevel, true);
+
+      const headerEl = document.getElementById('textbookHeader');
+      const badgeEl = document.getElementById('badgeActivityCode');
+      const hintEl = document.getElementById('conversionHintBadge');
+      const optionBankWrapper = document.getElementById('optionBankWrapper');
+      const rowsContainer = document.getElementById('rowsContainer');
+      const gameMainEl = document.getElementById('gameMain');
+      const workspaceFrameEl = document.getElementById('workspaceFrame');
+
+      gameMainEl.className = 'p-2.5 sm:p-4 bg-white';
+      workspaceFrameEl.className = 'border-2 border-slate-200 rounded-2xl p-2.5 sm:p-4 bg-slate-50/40 shadow-inner';
+
+      const headerClasses = {
+        1: ['textbook-header-l1 px-3 py-2 sm:px-5 sm:py-2.5 flex flex-wrap items-center justify-between gap-2', 'badge-l1 px-2.5 py-0.5 text-sm sm:text-lg tracking-tight', 'text-xs font-semibold text-sky-900 bg-white/80 px-2.5 py-0.5 rounded-full border border-sky-300'],
+        2: ['textbook-header-l2 px-3 py-2 sm:px-5 sm:py-2.5 flex flex-wrap items-center justify-between gap-2', 'badge-l2 px-2.5 py-0.5 text-sm sm:text-lg tracking-tight', 'text-xs font-semibold text-amber-900 bg-white/85 px-2.5 py-0.5 rounded-full border border-amber-300'],
+        3: ['textbook-header-l3 px-3 py-2 sm:px-5 sm:py-2.5 flex flex-wrap items-center justify-between gap-2', 'badge-l3 px-2.5 py-0.5 text-sm sm:text-lg tracking-tight', 'text-xs font-semibold text-emerald-950 bg-white/85 px-2.5 py-0.5 rounded-full border border-emerald-300'],
+        4: ['textbook-header-l4 px-3 py-2 sm:px-5 sm:py-2.5 flex flex-wrap items-center justify-between gap-2', 'badge-l4 px-2.5 py-0.5 text-sm sm:text-lg tracking-tight', 'text-xs font-semibold text-pink-950 bg-white/85 px-2.5 py-0.5 rounded-full border border-pink-300'],
+        5: ['textbook-header-l5 px-3 py-2 sm:px-5 sm:py-2.5 flex flex-wrap items-center justify-between gap-2', 'badge-l5 px-2.5 py-0.5 text-sm sm:text-lg tracking-tight', 'text-xs font-semibold text-sky-950 bg-white/85 px-2.5 py-0.5 rounded-full border border-sky-300'],
+        6: ['textbook-header-l6 px-3 py-1.5 sm:px-4 sm:py-2 flex flex-wrap items-center justify-between gap-2', 'badge-l6 px-2 py-0.5 text-sm sm:text-base tracking-tight', 'text-[11px] sm:text-xs font-semibold text-orange-950 bg-white/85 px-2 py-0.5 rounded-full border border-orange-300'],
+        7: ['textbook-header-l7 px-3 py-2 sm:px-5 sm:py-2.5 flex flex-wrap items-center justify-between gap-2', 'badge-l7 px-2.5 py-0.5 text-sm sm:text-lg tracking-tight', 'text-xs font-semibold text-indigo-950 bg-white/85 px-2.5 py-0.5 rounded-full border border-indigo-300'],
+        8: ['textbook-header-l8 px-3 py-2 sm:px-5 sm:py-2.5 flex flex-wrap items-center justify-between gap-2', 'badge-l8 px-2.5 py-0.5 text-sm sm:text-lg tracking-tight', 'text-xs font-semibold text-fuchsia-950 bg-white/85 px-2.5 py-0.5 rounded-full border border-fuchsia-300']
+      };
+      const [hCls, bCls, hintCls] = headerClasses[currentLevel] || headerClasses[1];
+      headerEl.className = hCls;
+      badgeEl.className = bCls;
+      hintEl.className = hintCls;
+
+      if (currentLevel === 1) {
+        optionBankWrapper.classList.remove('hidden');
+        rowsContainer.className = 'lg:col-span-8 flex flex-col justify-between gap-3 sm:gap-4';
+        currentRows = shuffleArray(LEVEL1_POOL).slice(0, 4);
+        optionTiles = shuffleArray(currentRows);
+        if (optionTiles.every((opt, idx) => opt.id === currentRows[idx].id)) optionTiles.reverse();
+      } else if (currentLevel === 2) {
+        optionBankWrapper.classList.add('hidden');
+        rowsContainer.className = 'lg:col-span-12 divide-y divide-slate-300 bg-white rounded-xl border border-slate-300 overflow-hidden';
+        optionTiles = [];
+        const randomPlaces = shuffleArray(PLACE_PAIRS).slice(0, 4);
+        const randomDists = shuffleArray(LEVEL2_DIST_POOL).slice(0, 4);
+        currentRows = randomPlaces.map((placeObj, idx) => ({ ...placeObj, ...randomDists[idx] }));
+      } else if (currentLevel === 3) {
+        optionBankWrapper.classList.add('hidden');
+        rowsContainer.className = 'lg:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4';
+        optionTiles = [];
+        currentRows = shuffleArray(LEVEL3_POOL).slice(0, 6).map((item, idx) => ({
+          ...item,
+          borderColor: L3_BUCKET_COLORS[idx % L3_BUCKET_COLORS.length]
+        }));
+      } else if (currentLevel === 4) {
+        optionBankWrapper.classList.add('hidden');
+        rowsContainer.className = 'lg:col-span-12 flex flex-col gap-3';
+        optionTiles = [];
+        currentL4Story = LEVEL4_STORY_THEMES[Math.floor(Math.random() * LEVEL4_STORY_THEMES.length)];
+        currentRows = [LEVEL4_VEHICLE_POOL[0], ...shuffleArray(LEVEL4_VEHICLE_POOL.slice(1)).slice(0, 2)];
+      } else if (currentLevel === 5) {
+        optionBankWrapper.classList.add('hidden');
+        rowsContainer.className = 'lg:col-span-12';
+        optionTiles = [];
+        l5LeftItems = shuffleArray(LEVEL5_MATCH_ITEMS);
+        l5MidItems = shuffleArray(LEVEL5_MATCH_ITEMS);
+        if (l5MidItems.every((item, idx) => item.id === l5LeftItems[idx].id)) l5MidItems.reverse();
+        l5RightItems = shuffleArray(LEVEL5_MATCH_ITEMS);
+        if (l5RightItems.every((item, idx) => item.id === l5MidItems[idx].id)) l5RightItems.reverse();
+        currentRows = l5LeftItems;
+      } else if (currentLevel === 6) {
+        gameMainEl.className = 'p-2 sm:p-3 bg-white';
+        workspaceFrameEl.className = 'border-2 border-slate-200 rounded-xl p-1.5 sm:p-2.5 bg-slate-50/40 shadow-inner';
+        optionBankWrapper.classList.add('hidden');
+        rowsContainer.className = 'lg:col-span-12';
+        optionTiles = [];
+        currentRows = shuffleArray(LEVEL6_POOL).slice(0, 5);
+      } else if (currentLevel === 7) {
+        optionBankWrapper.classList.add('hidden');
+        rowsContainer.className = 'lg:col-span-12 flex flex-col gap-3';
+        optionTiles = [];
+        currentL7ChildName = LEVEL7_CHILD_NAMES[Math.floor(Math.random() * LEVEL7_CHILD_NAMES.length)];
+        currentRows = shuffleArray(LEVEL7_VEG_POOL).slice(0, 7).map((v, idx) => ({ ...v, isExample: idx === 0 }));
+      } else {
+        optionBankWrapper.classList.add('hidden');
+        rowsContainer.className = 'lg:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-3.5';
+        optionTiles = [];
+        currentRows = buildLevel8Questions();
+      }
+
+      applyMediumHeaders();
+      updateHeaderDisplay();
+      startLevelTimer();
+      renderBoard();
+
+      if (isTrialAlreadySubmittedToday(currentLevel, currentTrial)) {
+        showFeedback(`${getLevelTag(currentLevel)} Trial ${currentTrial}/3 is already completed today (100% recorded). Only 1 submission per trial per day is allowed.`, 'info');
+      }
+    }
+
+    function clearCurrentSlots() {
+      if (levelCompleted) return;
+      playSound('remove');
+      if (currentLevel === 1) {
+        placedAnswers = [null, null, null, null];
+        l1UnitAnswers = ['', '', '', ''];
+        selectedOptionId = null;
+        draggedOptionId = null;
+        draggedFromSlotIndex = null;
+      } else if (currentLevel === 2) {
+        l2TypedAnswers = Array.from({ length: 4 }, () => ({ km: '', kmUnit: '', m: '', mUnit: '' }));
+      } else if (currentLevel === 3) {
+        l3TypedAnswers = Array.from({ length: 6 }, () => ({ whole: '', num: '', den: '', unit: '' }));
+      } else if (currentLevel === 4) {
+        l4TypedAnswers = Array.from({ length: 3 }, () => ({ col2Unit: '', km: '', kmUnit: '', m: '', mUnit: '' }));
+      } else if (currentLevel === 5) {
+        l5LeftToMid = {};
+        l5MidToRight = {};
+        l5SelectedNode = null;
+      } else if (currentLevel === 6) {
+        l6TypedAnswers = Array.from({ length: 5 }, () => ({ checked: [], kg: '', kgUnit: '', g: '', gUnit: '' }));
+      } else if (currentLevel === 7) {
+        l7TypedAnswers = Array.from({ length: 7 }, () => ({ whole: '', num: '', den: '', unit: '' }));
+      } else {
+        l8SelectedAnswers = [null, null, null, null];
+      }
+      hideFeedback();
+      renderBoard();
+    }
+
+    function selectL8Option(qIndex, optId) {
+      if (levelCompleted || currentLevel !== 8) return;
+      l8SelectedAnswers[qIndex] = optId;
+      playSound('place');
+      hideFeedback();
+      renderBoard();
+    }
+
+    function updateL7Answer(rowIndex, field, value) {
+      if (levelCompleted) return;
+      if (field === 'unit') l7TypedAnswers[rowIndex].unit = value;
+      else l7TypedAnswers[rowIndex][field] = value.replace(/[^0-9]/g, '').slice(0, 2);
+      const cellEl = document.getElementById(`l7-ans-${rowIndex}`);
+      if (cellEl) cellEl.classList.remove('correct', 'incorrect');
+    }
+
+    function toggleL6Weight(rowIndex, weightId) {
+      if (levelCompleted || currentLevel !== 6) return;
+      const arr = l6TypedAnswers[rowIndex].checked;
+      const pos = arr.indexOf(weightId);
+      if (pos === -1) { arr.push(weightId); playSound('place'); }
+      else { arr.splice(pos, 1); playSound('remove'); }
+      const pillEl = document.getElementById(`l6-pill-${rowIndex}`);
+      if (pillEl) pillEl.classList.remove('correct', 'incorrect');
+      renderBoard();
+    }
+
+    function updateL6Answer(rowIndex, field, value) {
+      if (levelCompleted) return;
+      if (field === 'kgUnit' || field === 'gUnit') l6TypedAnswers[rowIndex][field] = value;
+      else l6TypedAnswers[rowIndex][field] = value.replace(/[^0-9]/g, '').slice(0, field === 'kg' ? 2 : 3);
+      const pillEl = document.getElementById(`l6-pill-${rowIndex}`);
+      if (pillEl) pillEl.classList.remove('correct', 'incorrect');
+    }
+
+    function updateL1Unit(rowIndex, value) {
+      if (levelCompleted) return;
+      l1UnitAnswers[rowIndex] = value;
+      const slotEl = document.getElementById(`slot-${rowIndex}`);
+      if (slotEl) slotEl.classList.remove('correct', 'incorrect');
+    }
+
+    function updateL2Answer(rowIndex, field, value) {
+      if (levelCompleted) return;
+      if (field === 'kmUnit' || field === 'mUnit') l2TypedAnswers[rowIndex][field] = value;
+      else l2TypedAnswers[rowIndex][field] = value.replace(/[^0-9]/g, '').slice(0, field === 'km' ? 2 : 3);
+      const boxEl = document.getElementById(`l2-box-${rowIndex}`);
+      if (boxEl) boxEl.classList.remove('correct', 'incorrect');
+    }
+
+    function updateL3Answer(rowIndex, field, value) {
+      if (levelCompleted) return;
+      if (field === 'unit') l3TypedAnswers[rowIndex].unit = value;
+      else l3TypedAnswers[rowIndex][field] = value.replace(/[^0-9]/g, '').slice(0, 2);
+      const bucketEl = document.getElementById(`l3-bucket-${rowIndex}`);
+      if (bucketEl) bucketEl.classList.remove('correct', 'incorrect');
+    }
+
+    function updateL4Answer(rowIndex, field, value) {
+      if (levelCompleted) return;
+      if (field === 'col2Unit' || field === 'kmUnit' || field === 'mUnit') l4TypedAnswers[rowIndex][field] = value;
+      else l4TypedAnswers[rowIndex][field] = value.replace(/[^0-9]/g, '').slice(0, field === 'km' ? 2 : 3);
+      const col2El = document.getElementById(`l4-col2-${rowIndex}`);
+      if (col2El) col2El.classList.remove('correct', 'incorrect');
+      const cellEl = document.getElementById(`l4-cell-${rowIndex}`);
+      if (cellEl) cellEl.classList.remove('correct', 'incorrect');
+    }
+
+    function handleL5NodeClick(col, id) {
+      if (levelCompleted || currentLevel !== 5) return;
+      hideFeedback();
+      if (!l5SelectedNode) { l5SelectedNode = { col, id }; playSound('place'); renderBoard(); return; }
+      if (l5SelectedNode.col === col && l5SelectedNode.id === id) { l5SelectedNode = null; playSound('remove'); renderBoard(); return; }
+      if (l5SelectedNode.col === col) { l5SelectedNode = { col, id }; playSound('place'); renderBoard(); return; }
+      if ((l5SelectedNode.col === 'left' && col === 'mid') || (l5SelectedNode.col === 'mid' && col === 'left')) {
+        const leftId = l5SelectedNode.col === 'left' ? l5SelectedNode.id : id;
+        const midId = l5SelectedNode.col === 'mid' ? l5SelectedNode.id : id;
+        Object.keys(l5LeftToMid).forEach(k => { if (l5LeftToMid[k] === midId) delete l5LeftToMid[k]; });
+        l5LeftToMid[leftId] = midId; l5SelectedNode = null; playSound('place'); renderBoard(); return;
+      }
+      if ((l5SelectedNode.col === 'mid' && col === 'right') || (l5SelectedNode.col === 'right' && col === 'mid')) {
+        const midId = l5SelectedNode.col === 'mid' ? l5SelectedNode.id : id;
+        const rightId = l5SelectedNode.col === 'right' ? l5SelectedNode.id : id;
+        Object.keys(l5MidToRight).forEach(k => { if (l5MidToRight[k] === rightId) delete l5MidToRight[k]; });
+        l5MidToRight[midId] = rightId; l5SelectedNode = null; playSound('place'); renderBoard(); return;
+      }
+      l5SelectedNode = { col, id }; playSound('place'); renderBoard();
+    }
+
+    function drawL5Lines() {
+      const board = document.getElementById('l5MatchBoard');
+      const svg = document.getElementById('l5MatchSvg');
+      if (!board || !svg) return;
+      const boardRect = board.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${boardRect.width} ${boardRect.height}`);
+      svg.innerHTML = '';
+      function connectNodes(elA, elB, color) {
+        if (!elA || !elB) return;
+        const rA = elA.getBoundingClientRect();
+        const rB = elB.getBoundingClientRect();
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', rA.right - boardRect.left);
+        line.setAttribute('y1', rA.top + rA.height / 2 - boardRect.top);
+        line.setAttribute('x2', rB.left - boardRect.left);
+        line.setAttribute('y2', rB.top + rB.height / 2 - boardRect.top);
+        line.setAttribute('stroke', color);
+        line.setAttribute('stroke-width', '3');
+        line.setAttribute('stroke-linecap', 'round');
+        svg.appendChild(line);
+      }
+      Object.entries(l5LeftToMid).forEach(([lId, mId]) => connectNodes(document.getElementById(`l5-left-${lId}`), document.getElementById(`l5-mid-${mId}`), '#ec4899'));
+      Object.entries(l5MidToRight).forEach(([mId, rId]) => connectNodes(document.getElementById(`l5-mid-${mId}`), document.getElementById(`l5-right-${rId}`), '#0284c7'));
+    }
+
+    function renderBoard() {
+      const rowsContainer = document.getElementById('rowsContainer');
+      const optionsContainer = document.getElementById('optionsContainer');
+      rowsContainer.innerHTML = '';
+
+      if (currentLevel === 1) {
+        const maxCm = Math.max(...currentRows.map(r => r.cm));
+        const disabledAttr = levelCompleted ? 'disabled' : '';
+        currentRows.forEach((rowItem, rowIndex) => {
+          const minWidthPercent = Math.max(20, Math.round((rowItem.cm / maxCm) * 100));
+          const placedId = placedAnswers[rowIndex];
+          const placedItem = placedId ? LEVEL1_POOL.find(i => i.id === placedId) : null;
+          const rowEl = document.createElement('div');
+          rowEl.className = 'flex items-center justify-between gap-2 sm:gap-4';
+          rowEl.innerHTML = `
+            <div class="flex-1 flex items-center min-w-0">
+              <div class="ribbon-bar h-12 sm:h-14 flex items-center px-3 sm:px-4" style="min-width:${minWidthPercent}%;">
+                <span class="ribbon-label text-sm sm:text-lg md:text-xl">${rowItem.cm} c.m.</span>
+              </div>
+              <button type="button" onclick="speakText('${rowItem.cm} centimetres')" class="tts-btn ml-2">🔊</button>
+            </div>
+            <div id="slot-${rowIndex}" onclick="handleSlotClick(${rowIndex})" ondragover="handleDragOver(event,${rowIndex})" ondragleave="handleDragLeave(${rowIndex})" ondrop="handleDrop(event,${rowIndex})"
+              class="answer-slot px-2 sm:px-2.5 min-w-[126px] sm:min-w-[144px] h-14 sm:h-16 flex items-center justify-center gap-1.5 cursor-pointer shrink-0 ${placedItem ? 'locked-filled' : (selectedOptionId ? 'ready-target' : '')}">
+              ${placedItem ? `<div draggable="${!levelCompleted}" ondragstart="handlePlacedCardDragStart(event,'${placedItem.id}',${rowIndex})" ondragend="handleDragEnd()" class="dropped-card-chip animate-pop">${renderFractionHTML(placedItem, '', true)}</div>` : `<span class="text-pink-300 text-xs sm:text-sm font-semibold pointer-events-none">?</span>`}
+              ${renderUnitDropdownHTML(l1UnitAnswers[rowIndex], `updateL1Unit(${rowIndex},this.value)`, disabledAttr, `Unit for ${rowItem.cm} c.m.`)}
+            </div>
+          `;
+          rowsContainer.appendChild(rowEl);
+        });
+        optionsContainer.innerHTML = '';
+        optionTiles.forEach((optItem, idx) => {
+          const isUsed = placedAnswers.includes(optItem.id);
+          const isSelected = selectedOptionId === optItem.id;
+          const tileEl = document.createElement('div');
+          tileEl.draggable = !isUsed && !levelCompleted;
+          tileEl.className = `fraction-tile w-24 sm:w-28 h-16 sm:h-20 flex items-center justify-center ${idx % 2 === 1 ? 'sm:mt-3' : ''} ${isUsed ? 'used' : ''} ${isSelected ? 'selected' : ''}`;
+          tileEl.innerHTML = renderFractionHTML(optItem, '', false);
+          if (!isUsed && !levelCompleted) {
+            tileEl.onclick = () => handleOptionClick(optItem.id);
+            tileEl.ondragstart = (e) => handleDragStart(e, optItem.id);
+            tileEl.ondragend = () => handleDragEnd();
+          }
+          optionsContainer.appendChild(tileEl);
+        });
+      } else if (currentLevel === 2) {
+        const disabledAttr = levelCompleted ? 'disabled' : '';
+        currentRows.forEach((rowItem, rowIndex) => {
+          const ans = l2TypedAnswers[rowIndex];
+          const rowEl = document.createElement('div');
+          rowEl.className = 'grid grid-cols-1 sm:grid-cols-12 items-center gap-2.5 p-2.5 sm:px-5 sm:py-3 bg-white hover:bg-slate-50/60 transition';
+          rowEl.innerHTML = `
+            <div class="sm:col-span-3 flex justify-center">
+              <div class="place-box w-full max-w-[175px] py-2 px-2.5 text-center text-sm sm:text-base" style="border-color:${rowItem.leftBorder};">${rowItem.left}</div>
+            </div>
+            <div class="sm:col-span-6 flex flex-col items-center justify-center gap-1">
+              <div class="dist-pill-top w-full max-w-[210px] py-1 px-4 flex items-center justify-center gap-1.5">
+                ${renderFractionHTML(rowItem, 'k.m.', true)}
+                <button type="button" onclick="speakText('From ${rowItem.left} to ${rowItem.right}, distance is ${rowItem.whole} and ${rowItem.num}/${rowItem.den} kilometres')" class="tts-btn">🔊</button>
+              </div>
+              <div id="l2-box-${rowIndex}" class="dist-pill-bottom w-full max-w-[295px] py-1 px-2 flex flex-wrap items-center justify-center gap-1 mt-1">
+                <input type="text" inputmode="numeric" maxlength="2" value="${ans.km}" ${disabledAttr} oninput="updateL2Answer(${rowIndex},'km',this.value)" placeholder="?" class="km-m-input w-8 sm:w-9 h-7 sm:h-8 text-sm sm:text-base" />
+                ${renderUnitDropdownHTML(ans.kmUnit, `updateL2Answer(${rowIndex},'kmUnit',this.value)`, disabledAttr, 'First unit')}
+                <input type="text" inputmode="numeric" maxlength="3" value="${ans.m}" ${disabledAttr} oninput="updateL2Answer(${rowIndex},'m',this.value)" placeholder="?" class="km-m-input w-11 sm:w-12 h-7 sm:h-8 text-sm sm:text-base" />
+                ${renderUnitDropdownHTML(ans.mUnit, `updateL2Answer(${rowIndex},'mUnit',this.value)`, disabledAttr, 'Second unit')}
+              </div>
+            </div>
+            <div class="sm:col-span-3 flex justify-center">
+              <div class="place-box w-full max-w-[175px] py-2 px-2.5 text-center text-sm sm:text-base" style="border-color:${rowItem.rightBorder};">${rowItem.right}</div>
+            </div>
+          `;
+          rowsContainer.appendChild(rowEl);
+        });
+      } else if (currentLevel === 3) {
+        const disabledAttr = levelCompleted ? 'disabled' : '';
+        currentRows.forEach((rowItem, rowIndex) => {
+          const ans = l3TypedAnswers[rowIndex];
+          const cardEl = document.createElement('div');
+          cardEl.className = 'torch-item flex items-center py-1';
+          cardEl.innerHTML = `
+            <div class="torch-handle-box">
+              <span class="torch-switch-dot"></span>
+              <span class="torch-body-label text-xs sm:text-sm md:text-base">${rowItem.label}</span>
+              <button type="button" onclick="speakText('${rowItem.label}')" class="tts-btn ml-1.5">🔊</button>
+            </div>
+            <div id="l3-bucket-${rowIndex}" class="torch-head-wrap">
+              <svg class="torch-head-svg" viewBox="0 0 170 82" preserveAspectRatio="none">
+                <path class="torch-head-fill torch-head-rim" d="M 2 19 L 18 19 L 154 6 Q 165 5 165 18 L 165 64 Q 165 77 154 76 L 18 63 L 2 63 Z" stroke="${rowItem.borderColor}" stroke-width="6" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+                <path d="M 2 19 L 18 19 L 154 6 Q 165 5 165 18 L 165 64 Q 165 77 154 76 L 18 63 L 2 63" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+                <line x1="18" y1="19" x2="18" y2="63" stroke="#1e293b" stroke-width="2.2" vector-effect="non-scaling-stroke" />
+              </svg>
+              <div class="torch-head-content">
+                <input type="text" inputmode="numeric" maxlength="2" value="${ans.whole}" ${disabledAttr} oninput="updateL3Answer(${rowIndex},'whole',this.value)" placeholder="?" class="frac-input w-6 sm:w-7 h-7 sm:h-8 text-xs sm:text-sm" />
+                <div class="inline-flex flex-col items-center justify-center gap-0.5">
+                  <input type="text" inputmode="numeric" maxlength="2" value="${ans.num}" ${disabledAttr} oninput="updateL3Answer(${rowIndex},'num',this.value)" placeholder="n" class="frac-input w-6 h-5 text-[11px]" />
+                  <span class="w-6 sm:w-7 h-[2px] bg-pink-600 rounded-full"></span>
+                  <input type="text" inputmode="numeric" maxlength="2" value="${ans.den}" ${disabledAttr} oninput="updateL3Answer(${rowIndex},'den',this.value)" placeholder="d" class="frac-input w-6 h-5 text-[11px]" />
+                </div>
+                ${renderUnitDropdownHTML(ans.unit, `updateL3Answer(${rowIndex},'unit',this.value)`, disabledAttr, 'Unit', 'text-[11px] sm:text-xs px-0.5')}
+              </div>
+            </div>
+          `;
+          rowsContainer.appendChild(cardEl);
+        });
+      } else if (currentLevel === 4) {
+        const disabledAttr = levelCompleted ? 'disabled' : '';
+        const v1 = currentRows[0], v2 = currentRows[1], v3 = currentRows[2];
+        const { traveller, possPron, subjPron, place1, place2, destination } = currentL4Story;
+        const plainStory = `${traveller} visited ${possPron} ${place1} on a holiday by ${possPron} ${v1.label}, which was at a distance of ${v1.num}/${v1.den} kilometre away. From there, ${subjPron} travelled ${v3.whole} ${v3.num}/${v3.den} kilometre by ${v3.label} to ${place2}, then ${v2.whole} ${v2.num}/${v2.den} kilometre by ${v2.label} to ${destination}.`;
+        const storyEl = document.createElement('div');
+        storyEl.className = 'l4-story-box p-3 sm:p-3.5 text-xs sm:text-sm md:text-base';
+        storyEl.innerHTML = `<p>${traveller} visited ${possPron} ${place1} on a holiday by ${possPron} <span class="inline-flex items-center align-middle mx-0.5">${renderVehicleIconSVG(v1.id)}</span>, which was at a distance of <span class="inline-flex items-center align-middle mx-1">${renderFractionHTML(v1, 'k.m.', true)}</span> away from ${possPron} house. From there, ${subjPron} travelled <span class="inline-flex items-center align-middle mx-1">${renderFractionHTML(v3, 'k.m.', true)}</span> by a <span class="inline-flex items-center align-middle mx-0.5">${renderVehicleIconSVG(v3.id)}</span> to reach ${possPron} ${place2}. Then they all got into a <span class="inline-flex items-center align-middle mx-0.5">${renderVehicleIconSVG(v2.id)}</span> and travelled <span class="inline-flex items-center align-middle mx-1">${renderFractionHTML(v2, 'k.m.', true)}</span> to reach ${destination}. <button type="button" onclick="speakText(\`${plainStory.replace(/`/g, '')}\`)" class="tts-btn ml-1">🔊 Read Story</button></p>`;
+        rowsContainer.appendChild(storyEl);
+
+        const tableWrapEl = document.createElement('div');
+        tableWrapEl.className = 'overflow-x-auto';
+        const tableRowsHTML = currentRows.map((vItem, idx) => {
+          const ans = l4TypedAnswers[idx];
+          const col2HTML = `<td id="l4-col2-${idx}" class="w-32 sm:w-40 l4-cell-status"><div class="inline-flex items-center justify-center gap-1.5">${renderFractionHTML(vItem, '', true)}${renderUnitDropdownHTML(ans.col2Unit, `updateL4Answer(${idx},'col2Unit',this.value)`, disabledAttr, `Unit for ${vItem.label}`, 'px-1.5 py-0.5 text-xs sm:text-sm')}</div></td>`;
+          if (vItem.givenInTable) {
+            return `<tr class="bg-slate-50/70"><td class="w-28 sm:w-32">${renderVehicleIconSVG(vItem.id)}<div class="text-xs font-bold text-slate-600 mt-0.5">${vItem.label}</div></td>${col2HTML}<td class="font-extrabold text-slate-800 text-sm sm:text-base">${vItem.m} m.</td></tr>`;
+          }
+          return `<tr><td class="w-28 sm:w-32">${renderVehicleIconSVG(vItem.id)}<div class="text-xs font-bold text-slate-600 mt-0.5">${vItem.label}</div></td>${col2HTML}<td id="l4-cell-${idx}" class="l4-cell-status"><div class="inline-flex flex-wrap items-center justify-center gap-1.5 py-1 px-2 rounded-xl border-2 border-sky-400 bg-white"><input type="text" inputmode="numeric" maxlength="2" value="${ans.km}" ${disabledAttr} oninput="updateL4Answer(${idx},'km',this.value)" placeholder="?" class="km-m-input w-9 sm:w-10 h-7 sm:h-8 text-sm sm:text-base" />${renderUnitDropdownHTML(ans.kmUnit, `updateL4Answer(${idx},'kmUnit',this.value)`, disabledAttr, 'First unit')}<input type="text" inputmode="numeric" maxlength="3" value="${ans.m}" ${disabledAttr} oninput="updateL4Answer(${idx},'m',this.value)" placeholder="?" class="km-m-input w-12 sm:w-14 h-7 sm:h-8 text-sm sm:text-base" />${renderUnitDropdownHTML(ans.mUnit, `updateL4Answer(${idx},'mUnit',this.value)`, disabledAttr, 'Second unit')}</div></td></tr>`;
+        }).join('');
+        tableWrapEl.innerHTML = `<table class="l4-table"><thead><tr><th>Vehicle</th><th colspan="2">Distance travelled</th></tr></thead><tbody>${tableRowsHTML}</tbody></table>`;
+        rowsContainer.appendChild(tableWrapEl);
+      } else if (currentLevel === 5) {
+        const boardDiv = document.createElement('div');
+        boardDiv.id = 'l5MatchBoard';
+        boardDiv.className = 'relative bg-white border-2 border-sky-200 rounded-2xl p-3 sm:p-4';
+        const leftColHTML = l5LeftItems.map(item => `<div id="l5-left-${item.id}" onclick="handleL5NodeClick('left','${item.id}')" class="l5-node p-2 flex flex-col items-center justify-center gap-1 ${l5SelectedNode?.col==='left'&&l5SelectedNode?.id===item.id?'selected':''} ${l5LeftToMid[item.id]?'matched-left':''}">${renderVegetableSVG(item.id)}<div class="l5-veg-pill px-2.5 py-0.5">${renderFractionHTML(item, 'k.g.', true)}</div></div>`).join('');
+        const midColHTML = l5MidItems.map(item => `<div id="l5-mid-${item.id}" onclick="handleL5NodeClick('mid','${item.id}')" class="l5-node l5-gram-pill px-3 py-2.5 text-center font-extrabold text-slate-800 text-sm sm:text-base ${l5SelectedNode?.col==='mid'&&l5SelectedNode?.id===item.id?'selected':''} ${(Object.values(l5LeftToMid).includes(item.id)||l5MidToRight[item.id])?'matched-mid':''}">${item.grams} gram</div>`).join('');
+        const rightColHTML = l5RightItems.map(item => `<div id="l5-right-${item.id}" onclick="handleL5NodeClick('right','${item.id}')" class="l5-node l5-weight-box p-2.5 flex flex-wrap items-center justify-center gap-2 min-h-[96px] ${l5SelectedNode?.col==='right'&&l5SelectedNode?.id===item.id?'selected':''} ${Object.values(l5MidToRight).includes(item.id)?'matched-right':''}">${item.weights.map(w => renderHexWeightSVG(w)).join('')}</div>`).join('');
+        boardDiv.innerHTML = `<svg id="l5MatchSvg" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg><div class="relative z-20 grid grid-cols-3 gap-6 sm:gap-12 items-center"><div class="flex flex-col justify-between gap-2.5 sm:gap-3">${leftColHTML}</div><div class="flex flex-col justify-around gap-5 sm:gap-8">${midColHTML}</div><div class="flex flex-col justify-between gap-2.5 sm:gap-3">${rightColHTML}</div></div>`;
+        rowsContainer.appendChild(boardDiv);
+        requestAnimationFrame(() => drawL5Lines());
+      } else if (currentLevel === 6) {
+        const disabledAttr = levelCompleted ? 'disabled' : '';
+        const wrapDiv = document.createElement('div');
+        wrapDiv.className = 'overflow-x-auto';
+        const rowsHTML = currentRows.map((item, rowIndex) => {
+          const ans = l6TypedAnswers[rowIndex];
+          const weightsGridHTML = LEVEL6_WEIGHT_LIST.map(wObj => {
+            const isChecked = ans.checked.includes(wObj.id);
+            return `<div class="flex flex-col items-center justify-end gap-1.5 pt-1"><div onclick="toggleL6Weight(${rowIndex},'${wObj.id}')" class="cursor-pointer">${renderL6HexWeightSVG(wObj)}</div><button type="button" ${disabledAttr} onclick="toggleL6Weight(${rowIndex},'${wObj.id}')" class="l6-weight-checkbox ${isChecked ? 'checked' : ''}">${isChecked ? '✓' : ''}</button></div>`;
+          }).join('');
+          return `<tr><td class="w-24 sm:w-32 bg-orange-50/30">${renderBasketSVG(item.id)}<div class="mt-0.5">${renderFractionHTML(item, 'k.g.', true)}</div></td><td><div class="flex flex-col sm:flex-row items-center justify-between gap-2"><div class="grid grid-cols-6 gap-1.5 sm:gap-2 items-end flex-1 w-full">${weightsGridHTML}</div><div id="l6-pill-${rowIndex}" class="l6-answer-pill shrink-0"><input type="text" inputmode="numeric" maxlength="2" value="${ans.kg}" ${disabledAttr} oninput="updateL6Answer(${rowIndex},'kg',this.value)" placeholder="?" class="km-m-input w-8 sm:w-9 h-7 text-xs sm:text-sm" />${renderMassUnitDropdownHTML(ans.kgUnit, `updateL6Answer(${rowIndex},'kgUnit',this.value)`, disabledAttr, 'First unit', 'text-xs px-0.5')}<input type="text" inputmode="numeric" maxlength="3" value="${ans.g}" ${disabledAttr} oninput="updateL6Answer(${rowIndex},'g',this.value)" placeholder="?" class="km-m-input w-11 sm:w-12 h-7 text-xs sm:text-sm" />${renderMassUnitDropdownHTML(ans.gUnit, `updateL6Answer(${rowIndex},'gUnit',this.value)`, disabledAttr, 'Second unit', 'text-xs px-0.5')}</div></div></td></tr>`;
+        }).join('');
+        wrapDiv.innerHTML = `<table class="l6-table"><tbody>${rowsHTML}</tbody></table>`;
+        rowsContainer.appendChild(wrapDiv);
+      } else if (currentLevel === 7) {
+        const disabledAttr = levelCompleted ? 'disabled' : '';
+        const bannerEl = document.createElement('div');
+        bannerEl.className = 'l7-prompt-banner text-xs sm:text-sm md:text-base leading-relaxed';
+        bannerEl.innerHTML = `${currentL7ChildName} looked at the list of vegetables given by mother and mentioned the quantities of the vegetables in the fractional form: <span class="inline-flex items-center gap-1.5 align-middle mx-1">${renderFractionHTML({ whole: '', num: 1, den: 4 }, '', true)}, ${renderFractionHTML({ whole: '', num: 1, den: 2 }, '', true)}, ${renderFractionHTML({ whole: '', num: 3, den: 4 }, '', true)}.</span> How would ${currentL7ChildName} express the following quantities as fractions? <button type="button" onclick="speakText('${currentL7ChildName} wants to express vegetable quantities as fractions in kilograms')" class="tts-btn ml-1">🔊</button>`;
+        rowsContainer.appendChild(bannerEl);
+
+        const renderTableBlock = (sliceStart, sliceEnd) => {
+          const rowsHTML = currentRows.slice(sliceStart, sliceEnd).map((item, localIdx) => {
+            const idx = sliceStart + localIdx;
+            const qtyDisplay = item.kg > 0 ? `<div>${item.kg} k.g.</div><div>${item.g} g.</div>` : `<div>${item.g} g.</div>`;
+            if (item.isExample) {
+              return `<tr class="bg-pink-50/40"><td class="font-bold text-slate-800 text-left pl-3">${item.name}</td><td class="font-bold text-slate-700 text-xs sm:text-sm leading-tight">${qtyDisplay}</td><td class="text-pink-600 font-extrabold">${renderFractionHTML(item, 'k.g.', true)}</td></tr>`;
+            }
+            const ans = l7TypedAnswers[idx];
+            return `<tr><td class="font-bold text-slate-800 text-left pl-3">${item.name} <button type="button" onclick="speakText('${item.name}: ${item.kg > 0 ? item.kg + ' kilograms and ' : ''}${item.g} grams')" class="tts-btn">🔊</button></td><td class="font-bold text-slate-700 text-xs sm:text-sm leading-tight">${qtyDisplay}</td><td id="l7-ans-${idx}" class="l7-ans-cell"><div class="inline-flex items-center justify-center gap-1"><input type="text" inputmode="numeric" maxlength="2" value="${ans.whole}" ${disabledAttr} oninput="updateL7Answer(${idx},'whole',this.value)" placeholder="${item.whole === 0 ? '0' : '?'}" class="frac-input w-6 sm:w-7 h-7 text-xs sm:text-sm" /><div class="inline-flex flex-col items-center justify-center gap-0.5"><input type="text" inputmode="numeric" maxlength="2" value="${ans.num}" ${disabledAttr} oninput="updateL7Answer(${idx},'num',this.value)" placeholder="n" class="frac-input w-6 h-5 text-[11px]" /><span class="w-6 sm:w-7 h-[2px] bg-pink-600 rounded-full"></span><input type="text" inputmode="numeric" maxlength="2" value="${ans.den}" ${disabledAttr} oninput="updateL7Answer(${idx},'den',this.value)" placeholder="d" class="frac-input w-6 h-5 text-[11px]" /></div>${renderMassUnitDropdownHTML(ans.unit, `updateL7Answer(${idx},'unit',this.value)`, disabledAttr, 'Unit', 'text-[11px] sm:text-xs px-0.5')}</div></td></tr>`;
+          }).join('');
+          return `<table class="l7-table"><thead><tr><th>Vegetables</th><th>Quantity</th><th>Fractional form</th></tr></thead><tbody>${rowsHTML}</tbody></table>`;
+        };
+        const gridWrap = document.createElement('div');
+        gridWrap.className = 'grid grid-cols-1 md:grid-cols-2 gap-3 items-start';
+        gridWrap.innerHTML = `<div>${renderTableBlock(0, 4)}</div><div>${renderTableBlock(4, 7)}</div>`;
+        rowsContainer.appendChild(gridWrap);
+      } else {
+        const disabledAttr = levelCompleted ? 'disabled' : '';
+        const optLetters = ['a)', 'b)', 'c)', 'd)'];
+        currentRows.forEach((qItem, qIdx) => {
+          const cardEl = document.createElement('div');
+          cardEl.id = `l8-qcard-${qIdx}`;
+          cardEl.className = 'l8-q-card flex flex-col justify-between gap-2.5';
+          const scaleBlock = qItem.type === 'scale' ? renderBalanceScaleSVG(qItem.scaleItem) : '';
+          const optsHTML = qItem.options.map((opt, optIdx) => {
+            const isSelected = l8SelectedAnswers[qIdx] === opt.id;
+            let optBody = '';
+            if (qItem.type === 'stones') {
+              const stonesInline = opt.stones.map(s => render3DWeightStoneSVG(s, 'w-9 h-7', 1.0)).join('');
+              optBody = `<div class="inline-flex items-center gap-1 flex-wrap justify-center">${stonesInline}<span class="font-extrabold text-slate-700 mx-0.5">=</span>${renderFractionHTML(opt.frac, opt.unit, true)}</div>`;
+            } else if (opt.frac) {
+              optBody = renderFractionHTML(opt.frac, opt.unit, true);
+            } else {
+              optBody = `<span class="font-extrabold text-slate-900 text-sm sm:text-base">${opt.text}</span>`;
+            }
+            return `<button type="button" id="l8-opt-${qIdx}-${opt.id}" ${disabledAttr} onclick="selectL8Option(${qIdx},'${opt.id}')" class="l8-opt-btn ${isSelected ? 'selected' : ''}"><span class="font-extrabold text-fuchsia-700 text-xs sm:text-sm shrink-0">${optLetters[optIdx]}</span>${optBody}</button>`;
+          }).join('');
+          cardEl.innerHTML = `<div>${scaleBlock}<div class="font-bold text-slate-900 text-xs sm:text-sm md:text-base leading-snug"><span class="font-extrabold text-fuchsia-800 mr-1">${qItem.numLabel}</span>${qItem.promptHTML} <button type="button" onclick="speakText('${(qItem.plainText || '').replace(/'/g, '')}')" class="tts-btn">🔊</button></div></div><div class="grid grid-cols-2 gap-2 pt-1">${optsHTML}</div>`;
+          rowsContainer.appendChild(cardEl);
+        });
+      }
+    }
+
+    function handleOptionClick(optionId) {
+      if (levelCompleted || currentLevel !== 1 || placedAnswers.includes(optionId)) return;
+      hideFeedback();
+      selectedOptionId = selectedOptionId === optionId ? null : optionId;
+      if (selectedOptionId) playSound('place');
+      renderBoard();
+    }
+
+    function handleSlotClick(rowIndex) {
+      if (levelCompleted || currentLevel !== 1) return;
+      hideFeedback();
+      if (placedAnswers[rowIndex] !== null) {
+        if (selectedOptionId && placedAnswers[rowIndex] !== selectedOptionId) {
+          playSound('error');
+          showFeedback('This box already has a fixed card. Tap or drag that card out first if you want to change it.', 'warning');
+          return;
+        }
+        placedAnswers[rowIndex] = null; selectedOptionId = null; playSound('remove'); renderBoard(); return;
+      }
+      if (selectedOptionId) { placedAnswers[rowIndex] = selectedOptionId; selectedOptionId = null; playSound('place'); renderBoard(); }
+    }
+
+    function handleDragStart(e, optionId) {
+      if (placedAnswers.includes(optionId)) { e.preventDefault(); return; }
+      draggedOptionId = optionId; draggedFromSlotIndex = null; selectedOptionId = optionId;
+      if (e.dataTransfer) { e.dataTransfer.setData('text/plain', optionId); e.dataTransfer.effectAllowed = 'move'; }
+    }
+
+    function handlePlacedCardDragStart(e, optionId, fromRowIndex) {
+      if (levelCompleted || currentLevel !== 1) { e.preventDefault(); return; }
+      e.stopPropagation();
+      draggedOptionId = optionId; draggedFromSlotIndex = fromRowIndex; selectedOptionId = null;
+      if (e.dataTransfer) { e.dataTransfer.setData('text/plain', optionId); e.dataTransfer.effectAllowed = 'move'; }
+    }
+
+    function handleDragEnd() {
+      draggedOptionId = null; draggedFromSlotIndex = null;
+      document.querySelectorAll('.answer-slot').forEach(el => el.classList.remove('drag-over'));
+    }
+
+    function handleDragOver(e, rowIndex) {
+      if (currentLevel !== 1) return;
+      e.preventDefault();
+      if (placedAnswers[rowIndex] === null || draggedFromSlotIndex === rowIndex) {
+        document.getElementById(`slot-${rowIndex}`)?.classList.add('drag-over');
+      }
+    }
+
+    function handleDragLeave(rowIndex) {
+      document.getElementById(`slot-${rowIndex}`)?.classList.remove('drag-over');
+    }
+
+    function handleDrop(e, rowIndex) {
+      if (currentLevel !== 1 || levelCompleted) return;
+      e.preventDefault();
+      document.getElementById(`slot-${rowIndex}`)?.classList.remove('drag-over');
+      const droppedId = draggedOptionId || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
+      if (!droppedId || draggedFromSlotIndex === rowIndex) { draggedOptionId = null; draggedFromSlotIndex = null; return; }
+      if (placedAnswers[rowIndex] !== null) {
+        playSound('error'); showFeedback('This box already has a fixed card.', 'warning');
+        draggedOptionId = null; draggedFromSlotIndex = null; selectedOptionId = null; renderBoard(); return;
+      }
+      if (draggedFromSlotIndex !== null && placedAnswers[draggedFromSlotIndex] === droppedId) placedAnswers[draggedFromSlotIndex] = null;
+      else if (placedAnswers.includes(droppedId)) { draggedOptionId = null; draggedFromSlotIndex = null; selectedOptionId = null; return; }
+      placedAnswers[rowIndex] = droppedId; selectedOptionId = null; draggedOptionId = null; draggedFromSlotIndex = null;
+      hideFeedback(); playSound('place'); renderBoard();
+    }
+
+    function checkAnswers() {
+      if (levelCompleted) return;
+      if (isTrialAlreadySubmittedToday(currentLevel, currentTrial)) {
+        playSound('error');
+        showFeedback(`${getLevelTag(currentLevel)} Trial ${currentTrial}/3 is already completed today (100%). Only 1 submission per trial per day is allowed.`, 'warning');
+        return;
+      }
+
+      if (currentLevel === 1) {
+        if (placedAnswers.includes(null) || l1UnitAnswers.includes('')) { playSound('error'); showFeedback('Please place an answer card and select a unit (m.) in all 4 boxes!', 'warning'); return; }
+        let c = 0;
+        currentRows.forEach((r, idx) => { const el = document.getElementById(`slot-${idx}`); el.classList.remove('correct','incorrect'); if (placedAnswers[idx]===r.id && l1UnitAnswers[idx]==='m'){ c++; el.classList.add('correct'); } else el.classList.add('incorrect'); });
+        finalizeTrialSubmission(c, 4);
+      } else if (currentLevel === 2) {
+        if (l2TypedAnswers.some(a => !a.km.trim() || !a.kmUnit || !a.m.trim() || !a.mUnit)) { playSound('error'); showFeedback('Please fill in all numbers and units (k.m. and m.)!', 'warning'); return; }
+        let c = 0;
+        currentRows.forEach((r, idx) => { const el = document.getElementById(`l2-box-${idx}`); el.classList.remove('correct','incorrect'); if (parseInt(l2TypedAnswers[idx].km,10)===r.km && parseInt(l2TypedAnswers[idx].m,10)===r.m && l2TypedAnswers[idx].kmUnit==='km' && l2TypedAnswers[idx].mUnit==='m'){ c++; el.classList.add('correct'); } else el.classList.add('incorrect'); });
+        finalizeTrialSubmission(c, 4);
+      } else if (currentLevel === 3) {
+        if (l3TypedAnswers.some(a => !a.whole.trim() || !a.num.trim() || !a.den.trim() || !a.unit)) { playSound('error'); showFeedback('Please fill in all fraction parts and units!', 'warning'); return; }
+        let c = 0;
+        currentRows.forEach((r, idx) => { const el = document.getElementById(`l3-bucket-${idx}`); el.classList.remove('correct','incorrect'); const w=parseInt(l3TypedAnswers[idx].whole,10), n=parseInt(l3TypedAnswers[idx].num,10), d=parseInt(l3TypedAnswers[idx].den,10); if (w===r.whole && d!==0 && Math.abs((n/d)-(r.num/r.den))<0.0001 && l3TypedAnswers[idx].unit===r.unit){ c++; el.classList.add('correct'); } else el.classList.add('incorrect'); });
+        finalizeTrialSubmission(c, 6);
+      } else if (currentLevel === 4) {
+        if (l4TypedAnswers.some(a => !a.col2Unit) || [1,2].some(i => !l4TypedAnswers[i].km.trim() || !l4TypedAnswers[i].kmUnit || !l4TypedAnswers[i].m.trim() || !l4TypedAnswers[i].mUnit)) { playSound('error'); showFeedback('Please fill in all units and distances!', 'warning'); return; }
+        let c = 0;
+        currentRows.forEach((v, idx) => {
+          const c2 = document.getElementById(`l4-col2-${idx}`); c2.classList.remove('correct','incorrect');
+          const c2Ok = l4TypedAnswers[idx].col2Unit === 'km';
+          if (v.givenInTable) { if (c2Ok){ c++; c2.classList.add('correct'); } else c2.classList.add('incorrect'); }
+          else {
+            const c3 = document.getElementById(`l4-cell-${idx}`); c3.classList.remove('correct','incorrect');
+            const c3Ok = parseInt(l4TypedAnswers[idx].km,10)===v.km && parseInt(l4TypedAnswers[idx].m,10)===v.m && l4TypedAnswers[idx].kmUnit==='km' && l4TypedAnswers[idx].mUnit==='m';
+            c2.classList.add(c2Ok?'correct':'incorrect'); c3.classList.add(c3Ok?'correct':'incorrect');
+            if (c2Ok && c3Ok) c++;
+          }
+        });
+        finalizeTrialSubmission(c, 3);
+      } else if (currentLevel === 5) {
+        if (Object.keys(l5LeftToMid).length < 4 || Object.keys(l5MidToRight).length < 4) { playSound('error'); showFeedback('Please match all 4 items across all three columns!', 'warning'); return; }
+        let c = 0;
+        LEVEL5_MATCH_ITEMS.forEach(item => {
+          const l=document.getElementById(`l5-left-${item.id}`), m=document.getElementById(`l5-mid-${item.id}`), r=document.getElementById(`l5-right-${item.id}`);
+          [l,m,r].forEach(el=>el&&el.classList.remove('correct','incorrect'));
+          if (l5LeftToMid[item.id]===item.id && l5MidToRight[item.id]===item.id){ c++; [l,m,r].forEach(el=>el&&el.classList.add('correct')); }
+          else [l,m,r].forEach(el=>el&&el.classList.add('incorrect'));
+        });
+        finalizeTrialSubmission(c, 4);
+      } else if (currentLevel === 6) {
+        if (l6TypedAnswers.some(a => !a.checked.length || !a.kg.trim() || !a.kgUnit || !a.g.trim() || !a.gUnit)) { playSound('error'); showFeedback('Please tick weights and fill in k.g. and g.!', 'warning'); return; }
+        let c = 0;
+        currentRows.forEach((item, idx) => {
+          const el = document.getElementById(`l6-pill-${idx}`); el.classList.remove('correct','incorrect');
+          const uW=[...l6TypedAnswers[idx].checked].sort(), rW=[...item.reqWeights].sort();
+          if (uW.length===rW.length && uW.every((w,i)=>w===rW[i]) && parseInt(l6TypedAnswers[idx].kg,10)===item.kg && parseInt(l6TypedAnswers[idx].g,10)===item.g && l6TypedAnswers[idx].kgUnit==='kg' && l6TypedAnswers[idx].gUnit==='g'){ c++; el.classList.add('correct'); }
+          else el.classList.add('incorrect');
+        });
+        finalizeTrialSubmission(c, 5);
+      } else if (currentLevel === 7) {
+        if (currentRows.some((item, idx) => !item.isExample && ((item.whole>0 && !l7TypedAnswers[idx].whole.trim()) || !l7TypedAnswers[idx].num.trim() || !l7TypedAnswers[idx].den.trim() || !l7TypedAnswers[idx].unit))) { playSound('error'); showFeedback('Please fill in all fractional forms and units!', 'warning'); return; }
+        let c = 0;
+        currentRows.forEach((item, idx) => {
+          if (item.isExample) return;
+          const el = document.getElementById(`l7-ans-${idx}`); el.classList.remove('correct','incorrect');
+          const w=l7TypedAnswers[idx].whole.trim()===''?0:parseInt(l7TypedAnswers[idx].whole,10), n=parseInt(l7TypedAnswers[idx].num,10), d=parseInt(l7TypedAnswers[idx].den,10);
+          if (w===item.whole && d!==0 && Math.abs((n/d)-(item.num/item.den))<0.0001 && l7TypedAnswers[idx].unit==='kg'){ c++; el.classList.add('correct'); }
+          else el.classList.add('incorrect');
+        });
+        finalizeTrialSubmission(c, 6);
+      } else {
+        if (l8SelectedAnswers.includes(null)) { playSound('error'); showFeedback('Please select an option for all 4 questions!', 'warning'); return; }
+        let c = 0;
+        currentRows.forEach((qItem, qIdx) => {
+          const card = document.getElementById(`l8-qcard-${qIdx}`), chosen = l8SelectedAnswers[qIdx], btn = document.getElementById(`l8-opt-${qIdx}-${chosen}`);
+          card.classList.remove('correct','incorrect');
+          if (chosen===qItem.correctId){ c++; card.classList.add('correct'); btn?.classList.add('correct'); }
+          else { card.classList.add('incorrect'); btn?.classList.add('incorrect'); }
+        });
+        finalizeTrialSubmission(c, 4);
+      }
+    }
+
+    function finalizeTrialSubmission(correctCount, targetTotal) {
+      const levelTag = getLevelTag(currentLevel);
+      const trialTimeStr = formatSecondsHHMMSS(Math.max(1, Math.floor((Date.now() - levelStartTime) / 1000)));
+      const is100Percent = correctCount === targetTotal;
+
+      // Require 100% score in every trial to record & advance
+      if (!is100Percent) {
+        playSound('error');
+        showFeedback(`${levelTag} Trial ${currentTrial}/3 scored ${correctCount}/${targetTotal} (${Math.round((correctCount / targetTotal) * 100)}%). 100% score (${targetTotal}/${targetTotal}) is required to submit this trial!`, 'error');
+        return;
+      }
+
+      levelCompleted = true;
+      document.querySelectorAll('#rowsContainer input, #rowsContainer select, #rowsContainer button').forEach(el => { el.disabled = true; });
+      document.getElementById('checkBtn').classList.add('hidden');
+      document.getElementById('clearBtn').classList.add('hidden');
+      if (qaMediaRecorder && qaMediaRecorder.state !== 'inactive') {
+        stopQaRecording();
+      }
+
+      markTrialSubmittedToday(currentLevel, currentTrial);
+      recordTrialSnapshot(currentLevel, currentTrial, correctCount, true);
+      syncTrialToGoogleSheet(currentLevel, currentTrial);
+
+      playSound('success');
+      if (currentTrial < 3) {
+        const nextTrialNum = currentTrial + 1;
+        showFeedback(`${levelTag} Trial ${currentTrial}/3: 100% (${correctCount}/${targetTotal}, ${trialTimeStr}) recorded! Moving to Trial ${nextTrialNum}/3...`, 'success');
+        autoAdvanceTimeout = setTimeout(() => setupLevel(currentLevel, nextTrialNum), 1500);
+      } else if (currentLevel < 8) {
+        const nextLevelNum = currentLevel + 1;
+        showFeedback(`${levelTag} Trial 3/3: 100% (${correctCount}/${targetTotal}, ${trialTimeStr}) recorded! Moving to ${getLevelTag(nextLevelNum)}...`, 'success');
+        autoAdvanceTimeout = setTimeout(() => setupLevel(nextLevelNum, 1), 1500);
+      } else {
+        showFeedback(`${levelTag} Trial 3/3: 100% (${correctCount}/${targetTotal}, ${trialTimeStr}) recorded! All levels completed!`, 'success');
+        autoAdvanceTimeout = setTimeout(() => openFinalSummaryModal(), 1400);
+      }
+    }
+
+    function formatLevelSummaryText(lvl) {
+      const maxQ = levelStats[lvl].total, t = levelStats[lvl].trials;
+      return `${getLevelBestCorrect(lvl)}/${maxQ} (${formatSecondsHHMMSS(getLevelTotalSeconds(lvl))}) [T1:${t[1].correct}/${maxQ}, T2:${t[2].correct}/${maxQ}, T3:${t[3].correct}/${maxQ}]`;
+    }
+
+    function openFinalSummaryModal() {
+      let totBestCorrect = 0;
+      for (let lvl = 1; lvl <= 8; lvl++) totBestCorrect += getLevelBestCorrect(lvl);
+      document.getElementById('sumStudentId').textContent = lmsContext.shortCode || lmsContext.studentId;
+      document.getElementById('sumStudentName').textContent = lmsContext.name;
+      for (let i = 1; i <= 8; i++) document.getElementById(`sumL${i}`).textContent = formatLevelSummaryText(i);
+      document.getElementById('sumTotal').textContent = `${totBestCorrect}/${TOTAL_MAX_SCORE}-${Math.round((totBestCorrect / TOTAL_MAX_SCORE) * 100)}%`;
+      const statusEl = document.getElementById('sumSyncStatus');
+      statusEl.textContent = lmsContext.studentId === 'GUEST' ? 'Practice Mode' : 'Saved to AMelur-LMS-26-27T2 ✓';
+      statusEl.className = lmsContext.studentId === 'GUEST' ? 'font-bold text-amber-600' : 'font-bold text-emerald-600';
+      document.getElementById('completionModal').classList.remove('hidden');
+    }
+
+    function playAgainFullGame() {
+      levelStats = createEmptyLevelStats();
+      document.getElementById('completionModal').classList.add('hidden');
+      setupLevel(1, 1);
+    }
+
+    function showFeedback(message, type) {
+      const banner = document.getElementById('feedbackBanner');
+      banner.className = 'mt-2.5 rounded-xl px-3.5 py-2 text-center font-bold text-xs sm:text-sm transition-all border';
+      const map = {
+        success: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+        error: 'bg-rose-100 text-rose-900 border-rose-300',
+        warning: 'bg-amber-100 text-amber-900 border-amber-300',
+        info: 'bg-sky-100 text-sky-900 border-sky-300'
+      };
+      banner.className += ' ' + (map[type] || map.info);
+      banner.textContent = message;
+    }
+
+    function hideFeedback() {
+      document.getElementById('feedbackBanner').classList.add('hidden');
+    }
+
+    window.addEventListener('resize', () => { if (currentLevel === 5) drawL5Lines(); });
+    window.addEventListener('DOMContentLoaded', () => { setupLevel(1, 1); });
+  </script>
+</body>
+</html>
+
+
+
+    
